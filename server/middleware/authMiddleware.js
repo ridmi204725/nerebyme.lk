@@ -9,7 +9,11 @@ export const verifyToken = (req, res, next) => {
     }
 
     const token = authHeader.split(' ')[1];
+<<<<<<< HEAD
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
+=======
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret_key');
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
     // Attach the verified user token profile payload to the request
     req.user = decoded;
@@ -31,7 +35,11 @@ export const optionalToken = (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
     if (authHeader?.startsWith('Bearer ')) {
+<<<<<<< HEAD
       req.user = jwt.verify(authHeader.split(' ')[1], process.env.JWT_SECRET);
+=======
+      req.user = jwt.verify(authHeader.split(' ')[1], process.env.JWT_SECRET || 'secret_key');
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     }
   } catch (_) {}
   next();

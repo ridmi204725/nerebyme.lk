@@ -5,6 +5,7 @@ import {
   FaSun as FaSunIcon, FaMoon, FaPalette, FaUser, FaSignOutAlt,
   FaBars, FaTimes, FaQuestionCircle, FaInfoCircle,
   FaEnvelope, FaPhone, FaMapMarkerAlt, FaHeart,
+<<<<<<< HEAD
   FaBell, FaChevronDown, FaTag, FaStore, FaUserShield, FaCoins, FaArrowUp, FaSlidersH } from 'react-icons/fa';
 import { SITE, telHref, whatsappHref } from '../utils/siteConfig';
 import { FaFacebookF, FaInstagram, FaTiktok, FaYoutube, FaWhatsapp, FaXTwitter, FaThreads, FaLinkedinIn } from 'react-icons/fa6';
@@ -13,6 +14,13 @@ import LiquidCursor from './LiquidCursor';
 import AssistantBot from './AssistantBot';
 import { getTranslation } from '../utils/i18n';
 import GuidedTour from './GuidedTour';
+=======
+  FaBell, FaChevronDown, FaTag, FaStore, FaUserShield, FaCoins, FaArrowUp
+} from 'react-icons/fa';
+import logoImg from '../assets/logooo.jpeg';
+import LiquidCursor from './LiquidCursor';
+import { getTranslation } from '../utils/i18n';
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 const THEMES = [
   { id: 'theme-blue', color: '#0056CC', label: 'Blue' },
@@ -45,18 +53,25 @@ const MainLayout = () => {
   const [scrolled, setScrolled] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
+<<<<<<< HEAD
   const [mobileSettingsOpen, setMobileSettingsOpen] = useState(false);
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
   const [greetingText, setGreetingText] = useState('');
   const userName = localStorage.getItem('registeredUser') || 'Traveler';
   const userRole = localStorage.getItem('userRole') || 'user';
 
   const userEmail = localStorage.getItem('userEmail') || 'guest';
+<<<<<<< HEAD
   const [userPoints, setUserPoints] = useState(() => localStorage.getItem(`userPoints_${userEmail}`) || 0);
   useEffect(() => {
     const syncPoints = () => setUserPoints(localStorage.getItem(`userPoints_${localStorage.getItem('userEmail') || 'guest'}`) || 0);
     window.addEventListener('pointsUpdate', syncPoints);
     return () => window.removeEventListener('pointsUpdate', syncPoints);
   }, []);
+=======
+  const userPoints = localStorage.getItem(`userPoints_${userEmail}`) || 0;
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
   const t = getTranslation(language);
 
@@ -136,7 +151,10 @@ const MainLayout = () => {
     { label: typeof t.playAndEarn === 'string' ? t.playAndEarn : 'Play & Earn', path: '/play-and-earn', icon: <FaCoins /> },
     { label: typeof t.advertise === 'string' ? t.advertise : 'Advertise', path: '/advertise', icon: <FaStore /> },
     { label: typeof t.faqHelp === 'string' ? t.faqHelp : 'FAQ / Help', path: '/faq-help', icon: <FaQuestionCircle /> },
+<<<<<<< HEAD
     { label: t.ui?.tutorial || 'Tutorial', path: '/tutorial', icon: <FaInfoCircle /> },
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     { label: typeof t.aboutUs === 'string' ? t.aboutUs : 'About Us', path: '/about-us', icon: <FaInfoCircle /> },
     { label: typeof t.feedback === 'string' ? t.feedback : 'Feedback', path: '/feedback', icon: <FaEnvelope /> },
   ];
@@ -180,7 +198,10 @@ const MainLayout = () => {
 
   return (
       <div className={`hd-root ${isDark ? 'hd-dark' : 'hd-light'} ${sidebarOpen ? 'sidebar-open' : ''}`} style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+<<<<<<< HEAD
         <GuidedTour />
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         <LiquidCursor />
 
         <div className="hd-bg-layer">
@@ -224,8 +245,15 @@ const MainLayout = () => {
                   <div>
                     <div className={`flex justify-between items-center pb-6 border-b ${isDark ? 'border-gray-800' : 'border-gray-200'}`}>
                       <div className="flex items-center gap-3 cursor-pointer" onClick={() => { navigate('/home'); setSidebarOpen(false); }}>
+<<<<<<< HEAD
                         <img src={logoImg} alt="nearbyme.lk" className="h-9 w-auto object-contain" />
                         <span className="nb-brand-name text-xl">nearbyme<span className="nb-brand-lk">.lk</span></span>
+=======
+                        <img src={logoImg} alt="Logo" className="w-9 h-9 rounded-full object-cover" />
+                        <span className="text-2xl font-black tracking-wide" style={{ color: '#0000D1' }}>
+                          nearbyme<span className={isDark ? 'text-white' : ''} style={!isDark ? { color: '#FFD700' } : {}}>.lk</span>
+                        </span>
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                       </div>
                       <button onClick={() => setSidebarOpen(false)} className={`${isDark ? 'text-gray-400 hover:text-white bg-gray-800/50' : 'text-gray-600 hover:text-gray-900 bg-gray-100'} p-2 rounded-xl transition-all`}>
                         <FaTimes size={18} />
@@ -300,6 +328,7 @@ const MainLayout = () => {
                       </div>
                     </div>
 
+<<<<<<< HEAD
                     <div className="flex items-center justify-between gap-3 pt-2">
                       <span className={`text-xs font-semibold ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>{typeof t.chooseTheme === 'string' ? t.chooseTheme : 'Choose Theme'}</span>
                       <div className="flex gap-1.5 flex-wrap justify-end">
@@ -311,6 +340,8 @@ const MainLayout = () => {
                       </div>
                     </div>
 
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                     <div className={`flex items-center justify-between pt-2 border-t ${isDark ? 'border-gray-800/60' : 'border-gray-100'}`}>
                       <span className={`text-xs font-semibold ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>{typeof t.darkMode === 'string' ? t.darkMode : 'Dark Mode'}</span>
                       <div className="premium-switch scale-90 origin-right">
@@ -343,12 +374,23 @@ const MainLayout = () => {
 
         <motion.nav className={`hd-nav ${scrolled ? 'hd-nav-scrolled' : ''}`} initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
           <div className="flex items-center gap-3">
+<<<<<<< HEAD
             <button data-tour="menu" className="hd-sidebar-toggle hd-btn hd-btn-icon cursor-pointer" onClick={() => setSidebarOpen(!sidebarOpen)}>
               {sidebarOpen ? <FaTimes /> : <FaBars />}
             </button>
             <div className="hd-logo flex items-center gap-2" onClick={() => navigate('/home')} style={{ cursor: 'pointer' }}>
               <span className="nb-brand-badge"><img src={logoImg} alt="nearbyme.lk logo" className="hd-company-logo" /></span>
               <span className="nb-brand-name text-lg sm:text-xl">nearbyme<span className="nb-brand-lk">.lk</span></span>
+=======
+            <button className="hd-sidebar-toggle hd-btn hd-btn-icon cursor-pointer" onClick={() => setSidebarOpen(!sidebarOpen)}>
+              {sidebarOpen ? <FaTimes /> : <FaBars />}
+            </button>
+            <div className="hd-logo flex items-center gap-2" onClick={() => navigate('/home')} style={{ cursor: 'pointer' }}>
+              <img src={logoImg} alt="Logo" className="hd-company-logo" />
+              <span className="hd-logo-name text-lg sm:text-xl font-black" style={{ color: '#0000D1' }}>
+                nearbyme<span className={isDark ? 'text-white' : ''} style={!isDark ? { color: '#FFD700' } : {}}>.lk</span>
+              </span>
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
             </div>
           </div>
 
@@ -366,7 +408,11 @@ const MainLayout = () => {
           </div>
 
           <div className="hd-nav-right flex items-center gap-2 sm:gap-3">
+<<<<<<< HEAD
             <div data-tour="lang" className="hidden md:flex items-center gap-1.5 mr-1">
+=======
+            <div className="hidden md:flex items-center gap-1.5 mr-1">
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
               {LANGUAGE_OPTIONS.map((option) => {
                 const isActive = language === option.id;
                 return (
@@ -395,7 +441,11 @@ const MainLayout = () => {
               })}
             </div>
 
+<<<<<<< HEAD
             <div data-tour="theme" className="hd-dropdown-root hidden sm:block">
+=======
+            <div className="hd-dropdown-root hidden sm:block">
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
               <button className="hd-btn hd-btn-icon" onClick={() => { setThemeOpen(!themeOpen); setAccountOpen(false); }}>
                 <FaPalette />
               </button>
@@ -418,7 +468,11 @@ const MainLayout = () => {
               </AnimatePresence>
             </div>
 
+<<<<<<< HEAD
             <div data-tour="mode" className="premium-switch mobile-hide-el">
+=======
+            <div className="premium-switch mobile-hide-el">
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
               <input
                   type="checkbox"
                   id="theme-checkbox"
@@ -432,6 +486,7 @@ const MainLayout = () => {
               </label>
             </div>
 
+<<<<<<< HEAD
             {/* phones: language, colour theme and dark / light mode (these are hidden in the bar on small screens) */}
             <div className="hd-dropdown-root md:hidden" data-tour="settings">
               <button className="hd-btn hd-btn-icon" aria-label="Settings" onClick={() => { setMobileSettingsOpen(!mobileSettingsOpen); setThemeOpen(false); setAccountOpen(false); }}>
@@ -470,6 +525,10 @@ const MainLayout = () => {
 
             <div className="hd-dropdown-root">
               <button data-tour="account" className="hd-btn hd-account-btn" onClick={() => { setAccountOpen(!accountOpen); setThemeOpen(false); }}>
+=======
+            <div className="hd-dropdown-root">
+              <button className="hd-btn hd-account-btn" onClick={() => { setAccountOpen(!accountOpen); setThemeOpen(false); }}>
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                 <div className="hd-avatar">{userName.charAt(0).toUpperCase()}</div>
                 <span className="hd-account-name hidden sm:block" style={{ color: isDark ? '#fff' : '#000' }}>{userName.split(' ')[0]}</span>
                 <FaChevronDown size={10} style={{ color: isDark ? '#fff' : '#000' }} />
@@ -504,12 +563,16 @@ const MainLayout = () => {
           <Outlet context={{ isDark, language }} />
         </div>
 
+<<<<<<< HEAD
         <AssistantBot />
 
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         <footer className={`w-full ${isDark ? 'bg-black text-[#a0aec0]' : 'bg-gray-200 text-gray-700'} text-sm font-medium border-t ${isDark ? 'border-gray-900/40' : 'border-gray-300'} pt-12 pb-6 px-4 md:px-12 transition-colors duration-300`}>
           <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 mb-8">
 
             <div className="flex flex-col gap-3.5">
+<<<<<<< HEAD
               <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate('/')}>
                 <img src={logoImg} alt="nearbyme.lk" className="h-10 w-auto object-contain" />
                 <span className="nb-brand-name text-2xl">nearbyme<span className="nb-brand-lk">.lk</span></span>
@@ -533,6 +596,61 @@ const MainLayout = () => {
                     <Icon className="text-base" />
                   </a>
                 ))}
+=======
+              <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+              <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate('/')}>
+                <img src={logoImg} alt="Logo" className="w-10 h-10 object-cover rounded-full" />
+                <span className="text-2xl font-black tracking-wide" style={{ color: '#0000D1' }}>
+                  nearbyme<span className={isDark ? 'text-white' : ''} style={!isDark ? { color: '#FFD700' } : {}}>.lk</span>
+                </span>
+              </div>
+              <p className={`${isDark ? 'text-gray-400' : 'text-gray-600'} text-sm leading-relaxed max-w-sm`}>
+                Sri Lanka's Premier Travel & Lifestyle Platform
+              </p>
+
+              <div className="flex flex-col gap-2.5 my-2">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" title="YouTube" className="flex items-center justify-center w-10 h-10 rounded-full bg-red-600 text-white hover:opacity-80 transition-opacity">
+                    <i className="fab fa-youtube text-base"></i>
+                  </a>
+                  <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" title="WhatsApp" className="flex items-center justify-center w-10 h-10 rounded-full bg-green-500 text-white hover:opacity-80 transition-opacity">
+                    <i className="fab fa-whatsapp text-base"></i>
+                  </a>
+                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram" className="flex items-center justify-center w-10 h-10 rounded-full bg-pink-600 text-white hover:opacity-80 transition-opacity">
+                    <i className="fab fa-instagram text-base"></i>
+                  </a>
+                  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" title="Facebook" className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white hover:opacity-80 transition-opacity">
+                    <i className="fab fa-facebook-f text-base"></i>
+                  </a>
+                  <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" title="TikTok" className="flex items-center justify-center w-10 h-10 rounded-full bg-black text-white border border-gray-700 hover:opacity-80 transition-opacity">
+                    <i className="fab fa-tiktok text-base"></i>
+                  </a>
+                  <a href="https://upwork.com" target="_blank" rel="noopener noreferrer" title="Upwork" className="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-600 text-white hover:opacity-80 transition-opacity">
+                    <i className="fab fa-upwork text-base"></i>
+                  </a>
+                </div>
+
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <a href="https://fiverr.com" target="_blank" rel="noopener noreferrer" title="Fiverr" className="flex items-center justify-center w-10 h-10 rounded-full bg-green-600 text-white hover:opacity-80 transition-opacity">
+                    <i className="fab fa-fiverr text-base"></i>
+                  </a>
+                  <a href="https://freelancer.com" target="_blank" rel="noopener noreferrer" title="Freelance" className="flex items-center justify-center w-10 h-10 rounded-full bg-cyan-600 text-white hover:opacity-80 transition-opacity">
+                    <i className="fas fa-briefcase text-base"></i>
+                  </a>
+                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" title="Twitter" className="flex items-center justify-center w-10 h-10 rounded-full bg-sky-500 text-white hover:opacity-80 transition-opacity">
+                    <i className="fab fa-twitter text-base"></i>
+                  </a>
+                  <a href="https://x.com" target="_blank" rel="noopener noreferrer" title="X" className="flex items-center justify-center w-10 h-10 rounded-full bg-black text-white border border-gray-700 hover:opacity-80 transition-opacity">
+                    <i className="fab fa-x-twitter text-base"></i>
+                  </a>
+                  <a href="https://threads.net" target="_blank" rel="noopener noreferrer" title="Threads" className="flex items-center justify-center w-10 h-10 rounded-full bg-purple-600 text-white hover:opacity-80 transition-opacity">
+                    <i className="fab fa-threads text-base"></i>
+                  </a>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" title="LinkedIn" className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-700 text-white hover:opacity-80 transition-opacity">
+                    <i className="fab fa-linkedin-in text-base"></i>
+                  </a>
+                </div>
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
               </div>
             </div>
 
@@ -545,7 +663,10 @@ const MainLayout = () => {
                 <li><button onClick={() => navigate('/movie-theaters')} className={`${isDark ? 'text-[#a0aec0] hover:text-white' : 'text-gray-700 hover:text-gray-900'} transition-colors text-left bg-transparent border-none cursor-pointer p-0 text-sm`}>{typeof t.movieTheaters === 'string' ? t.movieTheaters : 'Movie Theaters'}</button></li>
                 <li><button onClick={() => navigate('/functions')} className={`${isDark ? 'text-[#a0aec0] hover:text-white' : 'text-gray-700 hover:text-gray-900'} transition-colors text-left bg-transparent border-none cursor-pointer p-0 text-sm`}>{typeof t.functions === 'string' ? t.functions : 'Functions'}</button></li>
                 <li><button onClick={() => navigate('/offers')} className={`${isDark ? 'text-[#a0aec0] hover:text-white' : 'text-gray-700 hover:text-gray-900'} transition-colors text-left bg-transparent border-none cursor-pointer p-0 text-sm`}>{typeof t.offers === 'string' ? t.offers : 'Offers'}</button></li>
+<<<<<<< HEAD
                 <li><button onClick={() => navigate('/clubs')} className={`${isDark ? 'text-[#a0aec0] hover:text-white' : 'text-gray-700 hover:text-gray-900'} transition-colors text-left bg-transparent border-none cursor-pointer p-0 text-sm`}>{typeof t.ui?.clubs === 'string' ? t.ui?.clubs : 'Clubs'}</button></li>
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                 <li><button onClick={() => navigate('/seller/dashboard')} className={`${isDark ? 'text-[#a0aec0] hover:text-white' : 'text-gray-700 hover:text-gray-900'} transition-colors text-left bg-transparent border-none cursor-pointer p-0 text-sm`}>{typeof t.sellerPortal === 'string' ? t.sellerPortal : 'Seller Portal'}</button></li>
               </ul>
             </div>
@@ -555,6 +676,7 @@ const MainLayout = () => {
               <ul className="space-y-3">
                 <li className="flex items-center gap-3">
                   <FaEnvelope className="text-amber-500 text-sm" />
+<<<<<<< HEAD
                   <a href={`mailto:${SITE.email}`} className={`${isDark ? 'text-[#a0aec0] hover:text-white' : 'text-gray-700 hover:text-gray-900'} transition-colors text-sm`}>{SITE.email}</a>
                 </li>
                 {SITE.phone && (
@@ -572,6 +694,17 @@ const MainLayout = () => {
                 <li className="flex items-center gap-3 items-start">
                   <FaMapMarkerAlt className="text-amber-500 text-sm mt-0.5" />
                   <span className={`${isDark ? 'text-gray-300' : 'text-gray-700'} leading-tight text-sm`}>{SITE.address}</span>
+=======
+                  <a href="mailto:nearbyme.lk@gmail.com" className={`${isDark ? 'text-[#a0aec0] hover:text-white' : 'text-gray-700 hover:text-gray-900'} transition-colors text-sm`}>nearbyme.lk@gmail.com</a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <FaPhone className="text-amber-500 text-sm rotate-90" />
+                  <span className={`${isDark ? 'text-gray-300' : 'text-gray-700'} text-sm`}>+94 11 234 5678</span>
+                </li>
+                <li className="flex items-center gap-3 items-start">
+                  <FaMapMarkerAlt className="text-amber-500 text-sm mt-0.5" />
+                  <span className={`${isDark ? 'text-gray-300' : 'text-gray-700'} leading-tight text-sm`}>Homagama, Colombo Rd</span>
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                 </li>
               </ul>
             </div>
@@ -582,6 +715,7 @@ const MainLayout = () => {
             <span>© 2026 nearbyme.lk · All rights reserved · Made with</span>
             <FaHeart className="text-red-500 text-xs mx-0.5 animate-pulse" />
             <span>in Sri Lanka</span>
+<<<<<<< HEAD
             {SITE.company.name && (
               <span className="sm:ml-3 sm:pl-3 sm:border-l sm:border-gray-500/30">
                 Powered by{' '}
@@ -590,6 +724,8 @@ const MainLayout = () => {
                   : <strong className="text-amber-500">{SITE.company.name}</strong>}
               </span>
             )}
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
           </div>
         </footer>
 

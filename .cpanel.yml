@@ -2,7 +2,11 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/nearpcju/public_html/
+<<<<<<< HEAD
     - cd /home/nearpcju/nerebyme-clean/client
     - npm install
     - npm run build
     - /bin/cp -R dist/* $DEPLOYPATH
+=======
+    - /bin/cp -R client/dist/* $DEPLOYPATH
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108

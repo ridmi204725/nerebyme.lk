@@ -43,7 +43,11 @@ export const i18n = {
     pending: "Pending Approval",
     approved: "Approved",
     rejected: "Rejected",
+<<<<<<< HEAD
         earnedPoint: "⏳ You will get +1 point once the admin approves your place!",
+=======
+    earnedPoint: "🎉 You earned +1 Reward Point!",
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
     // Hotels & Rooms Verification & Fields
     accommodationOptions: "Accommodation Options",
@@ -98,7 +102,11 @@ export const i18n = {
       appleLoginSuccess: "Apple Sign-In successful!",
       accountSelected: "Account selected successfully!",
       commentRequired: "Please enter your name and comment.",
+<<<<<<< HEAD
         listingSubmitted: "Listing submitted successfully! It is waiting for Admin approval. You will get +1 point once it is approved.",
+=======
+      listingSubmitted: "Listing submitted successfully! It is waiting for Admin approval. You earned +1 point!",
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
       packageSaveFailed: "Could not save the package image.",
       selectApprovedImage: "Select an approved item and choose an image.",
       commentAdded: "Your review was added successfully!",
@@ -172,7 +180,11 @@ export const i18n = {
     pending: "අනුමැතිය බලාපොරොත්තුවෙන්",
     approved: "අනුමත කර ඇත",
     rejected: "ප්‍රතික්ෂේප කර ඇත",
+<<<<<<< HEAD
         earnedPoint: "⏳ පරිපාලක ඔබේ ස්ථානය අනුමත කළ පසු ඔබට ලකුණු +1ක් ලැබේ!",
+=======
+    earnedPoint: "🎉 ඔබට ලකුණු +1ක් හිමිවිය!",
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
     // Hotels & Rooms Verification & Fields
     accommodationOptions: "නවාතැන් පහසුකම්",
@@ -227,7 +239,11 @@ export const i18n = {
       appleLoginSuccess: "Apple හරහා පුරනය වීම සාර්ථකයි!",
       accountSelected: "ගිණුම සාර්ථකව තෝරාගන්නා ලදී!",
       commentRequired: "කරුණාකර ඔබගේ නම සහ අදහස ඇතුළත් කරන්න.",
+<<<<<<< HEAD
         listingSubmitted: "අයිතමය සාර්ථකව යොමු කරන ලදී! පරිපාලක අනුමැතිය බලාපොරොත්තුවෙන් ඇත. අනුමත වූ පසු ඔබට ලකුණු +1ක් ලැබේ.",
+=======
+      listingSubmitted: "අයිතමය සාර්ථකව යොමු කරන ලදී! පරිපාලක අනුමැතිය බලාපොරොත්තුවෙන් ඇත. ඔබට ලකුණු +1ක් හිමිවිය!",
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
       packageSaveFailed: "පැකේජ් ඡායාරූපය සුරැකිය නොහැක.",
       selectApprovedImage: "අනුමත කළ අයිතමයක් සහ ඡායාරූපයක් තෝරන්න.",
       commentAdded: "ඔබගේ විචාරය සාර්ථකව එක් කරන ලදී!",
@@ -301,7 +317,11 @@ export const i18n = {
     pending: "ஒப்புதலுக்காக காத்திருக்கிறது",
     approved: "அங்கீகரிக்கப்பட்டது",
     rejected: "நிராகரிக்கப்பட்டது",
+<<<<<<< HEAD
         earnedPoint: "⏳ நிர்வாகி உங்கள் இடத்தை அங்கீகரித்ததும் +1 புள்ளி கிடைக்கும்!",
+=======
+    earnedPoint: "🎉 நீங்கள் +1 புள்ளியைப் பெற்றீர்கள்!",
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
     // Hotels & Rooms Verification & Fields
     accommodationOptions: "தங்குமிட வசதிகள்",
@@ -356,7 +376,11 @@ export const i18n = {
       appleLoginSuccess: "Apple மூலம் வெற்றிகரமாக உள்நுழைந்துள்ளீர்கள்!",
       accountSelected: "கணக்கு வெற்றிகரமாக தேர்ந்தெடுக்கப்பட்டது!",
       commentRequired: "உங்கள் பெயர் மற்றும் கருத்தை உள்ளிடவும்.",
+<<<<<<< HEAD
         listingSubmitted: "பட்டியல் வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது! நிர்வாகி ஒப்புதலுக்காக காத்திருக்கிறது. அங்கீகரிக்கப்பட்டதும் நீங்கள் +1 புள்ளியைப் பெறுவீர்கள்.",
+=======
+      listingSubmitted: "பட்டியல் வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது! நிர்வாகி ஒப்புதலுக்காக காத்திருக்கிறது. நீங்கள் +1 புள்ளியைப் பெற்றீர்கள்!",
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
       packageSaveFailed: "தொகுப்பு புகைப்படத்தை சேமிக்க முடியவில்லை.",
       selectApprovedImage: "அங்கீகரிக்கப்பட்ட உருப்படியையும் புகைப்படத்தையும் தேர்ந்தெடுக்கவும்.",
       commentAdded: "உங்கள் மதிப்புரை வெற்றிகரமாக சேர்க்கப்பட்டது!",
@@ -389,13 +413,17 @@ export const i18n = {
   }
 };
 
+<<<<<<< HEAD
 import { uiStrings } from './i18nNew';
 
 const _cache = {};
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 export const getTranslation = (lang = 'English') => {
   const formattedLang = typeof lang === 'string'
       ? lang.charAt(0).toUpperCase() + lang.slice(1).toLowerCase()
       : 'English';
+<<<<<<< HEAD
   const key = i18n[formattedLang] ? formattedLang : 'English';
   if (_cache[key]) return _cache[key];
   // Missing Sinhala / Tamil keys fall back to English so nothing is ever blank.
@@ -409,3 +437,8 @@ export const getTranslation = (lang = 'English') => {
   };
   return _cache[key];
 };
+=======
+
+  return i18n[formattedLang] || i18n.English;
+};
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108

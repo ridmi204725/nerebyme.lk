@@ -23,7 +23,10 @@ const AccountSettings = () => {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [sellerStatus, setSellerStatus] = useState('none');
+<<<<<<< HEAD
   const [role, setRole] = useState(localStorage.getItem('userRole') || user?.role || 'user');
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
   useEffect(() => {
     // Fetch latest user details
@@ -42,6 +45,7 @@ const AccountSettings = () => {
             password: ''
           });
           setSellerStatus(data.user.sellerStatus || 'none');
+<<<<<<< HEAD
           const freshRole = data.user.role || 'user';
           setRole(freshRole);
           // keep the menu / Seller Portal link in sync once the admin approves the request
@@ -49,6 +53,8 @@ const AccountSettings = () => {
             localStorage.setItem('userRole', freshRole);
             window.dispatchEvent(new Event('storage'));
           }
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
           if (data.user.businessName) setSellerData(prev => ({...prev, businessName: data.user.businessName}));
           if (data.user.businessContact) setSellerData(prev => ({...prev, businessContact: data.user.businessContact}));
         }
@@ -121,8 +127,11 @@ const AccountSettings = () => {
     setLoading(false);
   };
 
+<<<<<<< HEAD
   const sellerApproved = role === 'seller' || (role !== 'admin' && sellerStatus === 'approved');
 
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
   return (
     <div className={`container mx-auto px-4 py-8 max-w-4xl pt-24 ${isDark ? 'text-gray-200' : 'text-slate-800'}`}>
       <h1 className={`text-3xl font-bold mb-8 ${isDark ? 'text-white' : 'text-slate-800'}`}>Account Settings</h1>
@@ -160,6 +169,7 @@ const AccountSettings = () => {
         </form>
       </div>
 
+<<<<<<< HEAD
       {sellerApproved && (
         <div className={`rounded-xl shadow-md p-6 border flex flex-wrap items-center justify-between gap-4 ${isDark ? 'bg-emerald-900/20 border-emerald-700/40' : 'bg-emerald-50 border-emerald-200'}`}>
           <div>
@@ -171,6 +181,9 @@ const AccountSettings = () => {
       )}
 
       {(role === 'user') && (
+=======
+      {(user?.role === 'user' && sellerStatus !== 'approved') && (
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         <div className={`rounded-xl shadow-md p-6 border ${isDark ? 'bg-[#11131a] border-gray-800' : 'bg-white border-slate-100'}`}>
           <h2 className={`text-2xl font-semibold mb-4 ${isDark ? 'text-gray-100' : 'text-slate-700'}`}>Become a Seller</h2>
           

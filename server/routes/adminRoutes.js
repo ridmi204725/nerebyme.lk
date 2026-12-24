@@ -23,7 +23,10 @@ import {
 } from '../controllers/adminController.js';
 
 import { verifyToken, verifyAdmin } from '../middleware/authMiddleware.js';
+<<<<<<< HEAD
 import { listFeedback, updateFeedback, deleteFeedback } from '../controllers/feedbackController.js';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 router.post('/items', verifyToken, createItem);
 router.get('/items', verifyToken, verifyAdmin, getItems);
@@ -55,9 +58,12 @@ router.put('/items/:id/packages/:packageId', verifyToken, verifyAdmin, updatePac
 router.delete('/items/:id/packages/:packageId', verifyToken, verifyAdmin, deletePackageImage);
 
 
+<<<<<<< HEAD
 // Feedback & bug reports: admin only
 router.get('/feedback', verifyToken, verifyAdmin, listFeedback);
 router.put('/feedback/:id', verifyToken, verifyAdmin, updateFeedback);
 router.delete('/feedback/:id', verifyToken, verifyAdmin, deleteFeedback);
 
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 export default router;

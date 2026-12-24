@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FaBullhorn, FaChartLine, FaUsers, FaEnvelope, FaCheckCircle, FaStar } from 'react-icons/fa';
+<<<<<<< HEAD
 import { mailHref } from '../utils/siteConfig';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 const packages = [
     { name: 'Starter', price: 'Free', features: ['1 listing', 'Basic visibility', 'Email support'], color: 'border-gray-700', badge: 'bg-gray-700 text-gray-300', popular: false },
@@ -51,7 +54,11 @@ const Advertise = () => {
                     Grow Your Business
                 </h1>
                 <p className={`text-lg max-w-xl mx-auto leading-relaxed transition-colors duration-300 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+<<<<<<< HEAD
                     Promote your business on nearbyme.lk and connect with thousands of daily visitors looking for their next adventure across Sri Lanka.
+=======
+                    Promote your business on Holiday.lk and connect with thousands of daily visitors looking for their next adventure across Sri Lanka.
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                 </p>
             </motion.div>
 
@@ -129,7 +136,11 @@ const Advertise = () => {
                     Our sales team will craft a personalized advertising solution tailored to your business goals and budget.
                 </p>
                 <a
+<<<<<<< HEAD
                     href={mailHref('Advertising enquiry')}
+=======
+                    href="mailto:sales@holiday.lk"
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                     className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 transition text-white text-sm font-bold px-6 py-2.5 rounded-xl shadow-lg shadow-emerald-900/20"
                 >
                     <FaEnvelope /> Contact Sales Team

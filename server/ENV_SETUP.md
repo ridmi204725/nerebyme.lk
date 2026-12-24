@@ -24,6 +24,7 @@ npx nodemon server.js
 ```
 
 The server now loads `server/.env` using the location of `server.js`, so it does not depend on the current working directory.
+<<<<<<< HEAD
 
 ## Google sign-in
 GOOGLE_CLIENT_ID=449753405119-gvvkuuti3kpufvnhultf34v4o4c4ejb0.apps.googleusercontent.com
@@ -31,3 +32,5 @@ GOOGLE_CLIENT_ID=449753405119-gvvkuuti3kpufvnhultf34v4o4c4ejb0.apps.googleuserco
 ## Facebook / Apple sign-in (server side)
 # FACEBOOK_APP_ID and FACEBOOK_APP_SECRET come from developers.facebook.com (App settings -> Basic)
 # APPLE_CLIENT_ID is the Apple Services ID (it must match VITE_APPLE_CLIENT_ID in client/.env.local)
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108

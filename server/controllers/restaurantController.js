@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { escapeRegex } from '../constants/categories.js';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 import Item from '../models/Item.js'; //
 
 export const getRestaurants = async (req, res) => {
@@ -40,10 +43,17 @@ export const getRestaurants = async (req, res) => {
     // 🎯 ✅ FIX: කලින් තිබූ 'buffalo-' යන අනවශ්‍ය කොටස ඉවත් කර නිවැරදි කරන ලදී.
     // 5. Search Filter & Optimized Search Count
     if (search && search.trim() !== '') {
+<<<<<<< HEAD
       query.name = { $regex: escapeRegex(String(search)), $options: 'i' };
 
       // 'await' ඉවත් කර පසුබිමෙන් (Background) run වීමට හැරීම මඟින් Response වේගය වැඩි වේ
       let searchUpdateQuery = { name: { $regex: escapeRegex(String(search)), $options: 'i' } };
+=======
+      query.name = { $regex: search, $options: 'i' };
+
+      // 'await' ඉවත් කර පසුබිමෙන් (Background) run වීමට හැරීම මඟින් Response වේගය වැඩි වේ
+      let searchUpdateQuery = { name: { $regex: search, $options: 'i' } };
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
       if (query.category) searchUpdateQuery.category = query.category;
 
       Item.updateMany(searchUpdateQuery, { $inc: { searchCount: 1 } })

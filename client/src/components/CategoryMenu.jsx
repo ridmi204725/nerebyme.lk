@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
+<<<<<<< HEAD
 import { FaUtensils, FaPlane, FaFilm, FaGlassCheers, FaTag, FaHotel, FaGlassMartiniAlt } from 'react-icons/fa';
+=======
+import { FaUtensils, FaPlane, FaFilm, FaGlassCheers, FaTag, FaHotel } from 'react-icons/fa';
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 import { GiSunrise } from 'react-icons/gi';
 import { getTranslation } from '../utils/i18n';
 
@@ -46,7 +50,10 @@ const CategoryMenu = ({ activeTab }) => {
     { id: 'travel', label: t.travel, icon: <FaPlane />, path: '/travel' },
     { id: 'movie-theater', label: t.movieTheaters, icon: <FaFilm />, path: '/movie-theaters' },
     { id: 'functions', label: t.functions, icon: <FaGlassCheers />, path: '/functions' },
+<<<<<<< HEAD
     { id: 'club', label: t.ui?.clubs || 'Clubs', icon: <FaGlassMartiniAlt />, path: '/clubs' },
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     { id: 'offers', label: t.offers, icon: <FaTag />, path: '/offers' },
   ];
 
@@ -75,7 +82,11 @@ const CategoryMenu = ({ activeTab }) => {
           align-items: center;
           justify-content: center;
           gap: 10px;
+<<<<<<< HEAD
           padding: 14px 20px;
+=======
+          padding: 14px 28px;
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
           border-radius: 9999px;
           font-size: 16px;
           font-weight: 700;

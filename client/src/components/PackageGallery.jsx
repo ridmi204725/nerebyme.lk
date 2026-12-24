@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { FaChevronLeft, FaChevronRight, FaExpand } from 'react-icons/fa';
+<<<<<<< HEAD
 import SafeImage from './SafeImage';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 export default function PackageGallery({ images = [], title = 'Packages / Menu' }) {
   const items = (Array.isArray(images) ? images : []).map((pkg, i) => ({
@@ -27,7 +30,11 @@ export default function PackageGallery({ images = [], title = 'Packages / Menu' 
       </div>
 
       <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-black/20 shadow-2xl">
+<<<<<<< HEAD
         <SafeImage src={current.url} alt={current.title || title} className="w-full max-h-[620px] min-h-[240px] object-contain bg-black/20" />
+=======
+        <img src={current.url} alt={current.title || title} className="w-full max-h-[620px] min-h-[240px] object-contain bg-black/20" />
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         {items.length > 1 && <>
           <button aria-label="Previous" onClick={() => go(-1)} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 text-white flex items-center justify-center backdrop-blur hover:bg-black/75"><FaChevronLeft size={13}/></button>
           <button aria-label="Next" onClick={() => go(1)} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 text-white flex items-center justify-center backdrop-blur hover:bg-black/75"><FaChevronRight size={13}/></button>
@@ -48,7 +55,11 @@ export default function PackageGallery({ images = [], title = 'Packages / Menu' 
         <div className="mt-3 grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-2">
           {items.map((item, i) => (
             <button key={item.key} onClick={() => setActive(i)} className={`overflow-hidden rounded-xl border ${i === active ? 'border-theme-accent ring-2 ring-[var(--accent-color)]/30' : 'border-white/10 opacity-65 hover:opacity-100'}`}>
+<<<<<<< HEAD
               <SafeImage src={item.url} alt={item.title || `Preview ${i + 1}`} className="w-full h-16 sm:h-20 object-cover" />
+=======
+              <img src={item.url} alt={item.title || `Preview ${i + 1}`} className="w-full h-16 sm:h-20 object-cover" />
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
             </button>
           ))}
         </div>

@@ -28,11 +28,14 @@ const RegistrationGate = ({ children }) => {
         localStorage.setItem('registeredUser', user.fullName || localStorage.getItem('registeredUser') || 'Traveler');
         localStorage.setItem('userEmail', user.email || localStorage.getItem('userEmail') || '');
         localStorage.setItem('userRole', user.role || 'user');
+<<<<<<< HEAD
         if (user.email && typeof user.points === 'number') {
           // server is the source of truth for points
           localStorage.setItem(`userPoints_${user.email}`, String(user.points));
           window.dispatchEvent(new Event('pointsUpdate'));
         }
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         setState('allow');
       })
       .catch(() => {

@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCommentAlt, FaCheckCircle, FaArrowRight, FaSmile } from 'react-icons/fa';
+<<<<<<< HEAD
 import { API_BASE_URL } from '../utils/api';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 const topics = [
   'General Feedback',
@@ -15,11 +18,14 @@ const topics = [
 const Feedback = () => {
   const [formData, setFormData] = useState({ subject: '', topic: 'General Feedback', message: '', rating: 5 });
   const [submitted, setSubmitted] = useState(false);
+<<<<<<< HEAD
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   // Bug reports are for the nearbyme team only: normal users never see that option
   const isAdmin = localStorage.getItem('userRole') === 'admin';
   const visibleTopics = topics.filter((t) => t !== 'Bug Report' || isAdmin);
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
   const [mode, setMode] = useState(localStorage.getItem('mode') || 'dark');
 
@@ -44,6 +50,7 @@ const Feedback = () => {
 
   const isDark = mode === 'dark';
 
+<<<<<<< HEAD
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (busy) return;
@@ -63,6 +70,12 @@ const Feedback = () => {
     } finally {
       setBusy(false);
     }
+=======
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setFormData({ subject: '', topic: 'General Feedback', message: '', rating: 5 });
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
   };
 
   return (
@@ -75,7 +88,11 @@ const Feedback = () => {
           </div>
           <h1 className={`text-4xl font-extrabold mb-3 transition-colors duration-300 ${isDark ? 'text-white' : 'text-gray-900'}`}>Share Your Thoughts</h1>
           <p className={`leading-relaxed transition-colors duration-300 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+<<<<<<< HEAD
             We value every piece of feedback. Help us make nearbyme.lk better for everyone.
+=======
+            We value every piece of feedback. Help us make Holiday.lk better for everyone.
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
           </p>
         </motion.div>
 
@@ -124,7 +141,11 @@ const Feedback = () => {
                   <div>
                     <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 transition-colors duration-300 ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>Topic</label>
                     <div className="flex flex-wrap gap-2">
+<<<<<<< HEAD
                       {visibleTopics.map(t => (
+=======
+                      {topics.map(t => (
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                           <button
                               key={t}
                               type="button"
@@ -197,6 +218,7 @@ const Feedback = () => {
                     />
                   </div>
 
+<<<<<<< HEAD
                   {error && <p className="text-sm font-semibold text-rose-400">{error}</p>}
                   <button
                       type="submit"
@@ -204,6 +226,13 @@ const Feedback = () => {
                       className="w-full bg-fuchsia-600 hover:bg-fuchsia-500 disabled:opacity-60 transition text-white text-sm font-bold py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-fuchsia-900/20"
                   >
                     <FaSmile /> {busy ? 'Sending…' : 'Submit Feedback'} <FaArrowRight size={12} />
+=======
+                  <button
+                      type="submit"
+                      className="w-full bg-fuchsia-600 hover:bg-fuchsia-500 transition text-white text-sm font-bold py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-fuchsia-900/20"
+                  >
+                    <FaSmile /> Submit Feedback <FaArrowRight size={12} />
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                   </button>
                 </motion.form>
             )}

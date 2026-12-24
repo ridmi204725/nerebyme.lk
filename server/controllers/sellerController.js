@@ -4,6 +4,7 @@ import {
   isValidHotelCategory,
   normalizeLegacyHotelCategory
 } from '../constants/hotelCategories.js';
+<<<<<<< HEAD
 import { sanitizeItemPayload } from '../utils/itemPayload.js';
 
 const getUserId = (req) => req.user?.id || req.user?._id;
@@ -13,12 +14,21 @@ const getUserId = (req) => req.user?.id || req.user?._id;
 export const getSellerItems = async (req, res) => {
   try {
     const items = await Item.find({ createdBy: getUserId(req) }).sort({ createdAt: -1 });
+=======
+// @desc    Get items created by logged-in seller
+// @route   GET /api/seller/items
+export const getSellerItems = async (req, res) => {
+  try {
+    const userId = req.user.id || req.user._id;
+    const items = await Item.find({ createdBy: userId }).sort({ createdAt: -1 });
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     return res.status(200).json({ success: true, count: items.length, data: items });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });
   }
 };
 
+<<<<<<< HEAD
 // @desc    Points summary. "Points" are the stored balance, the breakdown is calculated
 //          separately from the items the user really added (1 item = 1 point).
 // @route   GET /api/seller/points
@@ -74,6 +84,17 @@ export const createSellerItem = async (req, res) => {
 
     if (!payload.name || !payload.location || !payload.district || !payload.category || !payload.contact) {
       return res.status(400).json({ success: false, message: 'Please provide name, location, district, category and contact.' });
+=======
+// @desc    Create new item by seller
+// @route   POST /api/seller/items
+export const createSellerItem = async (req, res) => {
+  try {
+    const userId = req.user.id || req.user._id;
+    const payload = { ...req.body };
+
+    if (!payload.name || !payload.location || !payload.district || !payload.category || !payload.contact) {
+      return res.status(400).json({ success: false, message: "Please provide name, location, district, category and contact." });
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     }
 
     if (payload.category === 'hotels') {
@@ -86,6 +107,17 @@ export const createSellerItem = async (req, res) => {
       }
     }
 
+<<<<<<< HEAD
+=======
+    // Never trust a client-supplied approval flag.
+    delete payload.isApproved;
+    delete payload.status;
+    delete payload.createdBy;
+    delete payload._id;
+    delete payload.createdAt;
+    delete payload.updatedAt;
+
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     const newItem = await Item.create({
       ...payload,
       name: payload.name.trim(),
@@ -93,6 +125,7 @@ export const createSellerItem = async (req, res) => {
       contact: String(payload.contact).trim(),
       isApproved: false,
       status: 'pending',
+<<<<<<< HEAD
       pointsAwarded: false, // the point is given later, when the admin approves the place
       createdBy: userId
     });
@@ -103,6 +136,17 @@ export const createSellerItem = async (req, res) => {
       success: true,
       message: 'Submitted successfully. Your listing is waiting for Admin approval. You will get +1 point once it is approved.',
       points: currentUser ? currentUser.points : 0,
+=======
+      createdBy: userId
+    });
+
+    const updatedUser = await User.findByIdAndUpdate(userId, { $inc: { points: 1 } }, { new: true });
+
+    return res.status(201).json({
+      success: true,
+      message: "Submitted successfully. Your listing is waiting for Admin approval.",
+      points: updatedUser ? updatedUser.points : 0,
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
       data: newItem
     });
   } catch (error) {
@@ -111,15 +155,24 @@ export const createSellerItem = async (req, res) => {
   }
 };
 
+<<<<<<< HEAD
 // @desc    Update item that belongs to the logged-in user
 // @route   PUT /api/seller/items/:id
 export const updateSellerItem = async (req, res) => {
   try {
     const userId = getUserId(req);
+=======
+// @desc    Update seller item
+// @route   PUT /api/seller/items/:id
+export const updateSellerItem = async (req, res) => {
+  try {
+    const userId = req.user.id || req.user._id;
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     const { id } = req.params;
 
     const item = await Item.findOne({ _id: id, createdBy: userId });
     if (!item) {
+<<<<<<< HEAD
       return res.status(404).json({ success: false, message: 'Item not found or unauthorized' });
     }
 
@@ -131,16 +184,35 @@ export const updateSellerItem = async (req, res) => {
       updateData.hotelType = updateData.hotelType || item.hotelType || legacy.hotelType;
       updateData.hotelTier = updateData.hotelTier || item.hotelTier || legacy.hotelTier;
       if (!isValidHotelCategory(updateData.hotelType, updateData.hotelTier, updateData.subCategory ?? item.subCategory)) {
+=======
+      return res.status(404).json({ success: false, message: "Item not found or unauthorized" });
+    }
+
+    let updateData = { ...req.body };
+
+    if (item.category === 'hotels') {
+      const legacy = normalizeLegacyHotelCategory(updateData.subCategory);
+      updateData.hotelType = updateData.hotelType || legacy.hotelType;
+      updateData.hotelTier = updateData.hotelTier || legacy.hotelTier;
+      if (!isValidHotelCategory(updateData.hotelType, updateData.hotelTier, updateData.subCategory)) {
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         return res.status(400).json({ success: false, message: 'Please select a valid hotel type, tier and category.' });
       }
     }
 
+<<<<<<< HEAD
     // Any owner edit goes back to the admin for review.
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     updateData.isApproved = false;
     updateData.status = 'pending';
 
     const updatedItem = await Item.findByIdAndUpdate(id, { $set: updateData }, { new: true });
+<<<<<<< HEAD
     return res.status(200).json({ success: true, message: 'Listing updated and submitted for admin review.', data: updatedItem });
+=======
+    return res.status(200).json({ success: true, message: "Listing updated and submitted for admin review.", data: updatedItem });
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });
   }

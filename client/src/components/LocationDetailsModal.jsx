@@ -1,8 +1,14 @@
+<<<<<<< HEAD
 import { getItemImage } from '../utils/media';
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaTimes, FaPhoneAlt, FaMapMarkerAlt, FaRoute, FaInfoCircle, FaStar, FaGlobe } from 'react-icons/fa';
 import SafeImage from './SafeImage';
+=======
+import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FaTimes, FaPhoneAlt, FaMapMarkerAlt, FaRoute, FaInfoCircle, FaStar, FaGlobe } from 'react-icons/fa';
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 const LocationDetailsModal = ({ item, isOpen, onClose, language = 'English' }) => {
   if (!isOpen || !item) return null;
@@ -20,8 +26,13 @@ const LocationDetailsModal = ({ item, isOpen, onClose, language = 'English' }) =
         >
           {/* Header Image / Cover */}
           <div className="relative h-48 sm:h-56 w-full">
+<<<<<<< HEAD
             <SafeImage
               src={getItemImage(item) || 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=700'}
+=======
+            <img
+              src={item.image || 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=700'}
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
               alt={item.name}
               className="w-full h-full object-cover"
             />

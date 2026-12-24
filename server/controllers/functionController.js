@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { escapeRegex } from '../constants/categories.js';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 import Item from '../models/Item.js';
 
 // @desc    Get all functions (venues/events) with advanced filters
@@ -54,10 +57,17 @@ export const getVenues = async (req, res) => {
     }
 
     if (search && search.trim() !== '') {
+<<<<<<< HEAD
       query.name = { $regex: escapeRegex(String(search)), $options: 'i' };
 
       Item.updateMany(
         { category: 'functions', name: { $regex: escapeRegex(String(search)), $options: 'i' } },
+=======
+      query.name = { $regex: search, $options: 'i' };
+
+      Item.updateMany(
+        { category: 'functions', name: { $regex: search, $options: 'i' } },
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         { $inc: { searchCount: 1 } }
       ).catch(err => console.error("Error updating functions search count:", err));
     }

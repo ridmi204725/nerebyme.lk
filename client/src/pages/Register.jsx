@@ -7,7 +7,10 @@ import { GiPalmTree } from 'react-icons/gi';
 import bluePlantIllustration from '../assets/blue-plant-illustration.png';
 import GoogleAccountModal from '../components/GoogleAccountModal';
 import { notify } from '../utils/notifications';
+<<<<<<< HEAD
 import { googleSignIn, facebookSignIn, appleSignIn, saveSession, ensureGoogleSdk, ensureFacebookSdk, ensureAppleSdk } from '../utils/socialAuth';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 const Register = () => {
     const navigate = useNavigate();
@@ -19,8 +22,11 @@ const Register = () => {
         return stored === 'Sinhala' || stored === 'SI' ? 'SI' : stored === 'Tamil' || stored === 'TA' ? 'TA' : 'EN';
     });
 
+<<<<<<< HEAD
     useEffect(() => { ensureGoogleSdk().catch(() => {}); if (import.meta.env.VITE_FACEBOOK_APP_ID) ensureFacebookSdk().catch(() => {}); if (import.meta.env.VITE_APPLE_CLIENT_ID) ensureAppleSdk().catch(() => {}); }, []);
 
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     // Google Account Modal State
     const [isGoogleModalOpen, setIsGoogleModalOpen] = useState(false);
     const [savedAccounts, setSavedAccounts] = useState(() => {
@@ -86,7 +92,11 @@ const Register = () => {
 
         if (!formData.fullName) {
             newErrors.fullName = 'Full Name is required';
+<<<<<<< HEAD
         } else if (!/^[\p{L}\p{M}\s.'-]+$/u.test(formData.fullName)) {
+=======
+        } else if (!/^[a-zA-Z\s]+$/.test(formData.fullName)) {
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
             newErrors.fullName = 'Should only contain letters and spaces';
         } else if (formData.fullName.length < 3) {
             newErrors.fullName = 'Minimum length: 3 characters';
@@ -222,6 +232,7 @@ const Register = () => {
         }
     };
 
+<<<<<<< HEAD
     // After a social sign-up / sign-in the user is already logged in
     const finishSocial = (data) => {
         const user = saveSession(data);
@@ -229,6 +240,8 @@ const Register = () => {
         setTimeout(() => navigate('/loading?to=/home'), 600);
     };
 
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     const handleGoogleLoginTrigger = () => {
         if (savedAccounts.length > 0) {
             setIsGoogleModalOpen(true);
@@ -237,6 +250,7 @@ const Register = () => {
         }
     };
 
+<<<<<<< HEAD
     const triggerRealGoogleLogin = async (loginHint) => {
         try {
             const data = await googleSignIn(loginHint);
@@ -273,6 +287,100 @@ const Register = () => {
     const handleGoogleSelect = (account) => {
         setIsGoogleModalOpen(false);
         triggerRealGoogleLogin(account.email);
+=======
+    const triggerRealGoogleLogin = () => {
+        const CLIENT_ID = "434749338448-0gaqr0ado21jnr4obahie9nnp5t6d1un.apps.googleusercontent.com";
+
+        if (window.google) {
+            window.google.accounts.id.initialize({
+                client_id: CLIENT_ID,
+                callback: async (response) => {
+                    const userData = decodeJwt(response.credential);
+
+                    try {
+                        const backendRes = await fetch(`${API_BASE_URL}/api/auth/google-login`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                fullName: userData.name,
+                                email: userData.email
+                            })
+                        });
+
+                        const backendData = await backendRes.json();
+
+                        if (backendData.success) {
+                            localStorage.setItem('token', backendData.token);
+                            localStorage.setItem('userRole', backendData.user?.role || 'user');
+
+                            // 🌟 Google හරහා අලුතින් එන කෙනාගේ Email එක සේව් කර, ලකුණු 0 කරයි
+                            localStorage.setItem('userEmail', userData.email);
+                            const userSpecificPointsKey = `userPoints_${userData.email}`;
+                            if (localStorage.getItem(userSpecificPointsKey) === null) {
+                                localStorage.setItem(userSpecificPointsKey, '0');
+                            }
+
+                            const newAccount = {
+                                name: userData.name,
+                                email: userData.email,
+                                profilePic: userData.picture,
+                                isSelected: true
+                            };
+
+                            setSavedAccounts(prev => {
+                                const updated = prev.find(acc => acc.email === newAccount.email)
+                                    ? prev : [...prev, newAccount];
+                                localStorage.setItem('googleSavedAccounts', JSON.stringify(updated));
+                                return updated;
+                            });
+
+                            setFormData(prev => ({
+                                ...prev,
+                                fullName: userData.name,
+                                email: userData.email
+                            }));
+
+                            setIsGoogleModalOpen(false);
+                            localStorage.setItem('registeredUser', userData.name);
+                            setTimeout(() => navigate('/loading?to=/login'), 800);
+                        } else {
+                            notify('error', backendData.error || 'Backend synchronization failed');
+                        }
+                    } catch (err) {
+                        console.error('Backend sync error:', err);
+                    }
+                }
+            });
+            window.google.accounts.id.prompt();
+        } else {
+            notify('error', "Google Sign-In is still loading. Please refresh and try again.");
+        }
+    };
+
+    const handleGoogleSelect = (account) => {
+        setSavedAccounts(prev => prev.map(acc => ({
+            ...acc,
+            isSelected: acc.email === account.email
+        })));
+
+        setFormData(prev => ({
+            ...prev,
+            fullName: account.name,
+            email: account.email
+        }));
+
+        setIsGoogleModalOpen(false);
+        localStorage.setItem('registeredUser', account.name);
+
+        // 🌟 Saved list එකෙන් තෝරද්දීත් අදාළ Email එකට Points Key එකක් සාදයි
+        localStorage.setItem('userEmail', account.email);
+        const userSpecificPointsKey = `userPoints_${account.email}`;
+        if (localStorage.getItem(userSpecificPointsKey) === null) {
+            localStorage.setItem(userSpecificPointsKey, '0');
+        }
+
+        setTimeout(() => navigate('/loading?to=/login'), 800);
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     };
 
     const handleAddAccount = () => {
@@ -420,8 +528,13 @@ const Register = () => {
                                 </button>
 
                                 <div className="flex justify-center gap-4">
+<<<<<<< HEAD
                                     <SocialButton icon={<FaFacebook className="text-[#1877F2]" />} mode={mode} onClick={handleFacebookSignUp} />
                                     <SocialButton icon={<FaApple className={mode === 'dark' ? 'text-white' : 'text-[#202124]'} />} mode={mode} onClick={handleAppleSignUp} />
+=======
+                                    <SocialButton icon={<FaFacebook className="text-[#1877F2]" />} mode={mode} />
+                                    <SocialButton icon={<FaApple className={mode === 'dark' ? 'text-white' : 'text-[#202124]'} />} mode={mode} />
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                                 </div>
                             </div>
 

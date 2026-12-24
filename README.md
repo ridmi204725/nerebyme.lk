@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # nearbyme.lk — updated project
 
 ## Requirements
@@ -51,3 +52,7 @@ After the first successful login, the in-app tutorial appears automatically. It 
 
 ## Important
 The original uploaded archive included a live `server/.env` containing database, JWT and email credentials. It is intentionally not included in this updated source archive. Rotate those credentials immediately and set new values in your hosting provider's environment settings. Do not commit `.env` files.
+=======
+# nerebyme.lk
+nerebyme.lk - Discover what.s near you
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108

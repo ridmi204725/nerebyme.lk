@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { escapeRegex } from '../constants/categories.js';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 import express from 'express';
 import { verifyToken, verifyAdmin } from '../middleware/authMiddleware.js';
 import Item from '../models/Item.js'; //
@@ -44,9 +47,15 @@ router.get('/', async (req, res) => {
 
     // 5. Text Search සහ Search Count Update කිරීම
     if (search && search.trim() !== '') {
+<<<<<<< HEAD
       query.name = { $regex: escapeRegex(String(search)), $options: 'i' };
 
       let searchUpdateQuery = { name: { $regex: escapeRegex(String(search)), $options: 'i' }, category: query.category };
+=======
+      query.name = { $regex: search, $options: 'i' };
+
+      let searchUpdateQuery = { name: { $regex: search, $options: 'i' }, category: query.category };
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
       Item.updateMany(searchUpdateQuery, { $inc: { searchCount: 1 } })
         .catch(err => console.error("Error updating restaurant search count:", err));

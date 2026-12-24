@@ -9,7 +9,10 @@ import {
     googleLogin,
     facebookLogin,
     appleLogin,
+<<<<<<< HEAD
   getSocialConfig,
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     getMe,
     requestSeller,
     updateProfile
@@ -23,7 +26,10 @@ router.post('/register', register);
 router.post('/verify-otp', verifyRegistrationOtp);
 router.post('/resend-otp', resendRegistrationOtp);
 router.post('/login', login);
+<<<<<<< HEAD
 router.get('/social-config', getSocialConfig);
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 router.post('/google-login', googleLogin);
 router.post('/facebook-login', facebookLogin);
 router.post('/apple-login', appleLogin);

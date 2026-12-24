@@ -1,7 +1,11 @@
 {
   "name": "server",
   "version": "1.0.0",
+<<<<<<< HEAD
   "description": "nearbyme.lk Backend",
+=======
+  "description": "Holiday.lk Backend",
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
   "main": "server.js",
   "type": "module",
   "scripts": {

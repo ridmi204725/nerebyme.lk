@@ -5,6 +5,7 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import EmailVerification from '../models/EmailVerification.js';
 
+<<<<<<< HEAD
 const createMailTransporter = () => {
     if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
         throw new Error('Email service is not configured. Set EMAIL_USER and EMAIL_PASS in server environment variables.');
@@ -23,6 +24,8 @@ const createMailTransporter = () => {
     });
 };
 
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 // @desc    Start email-verified registration
 // @route   POST /api/auth/register
 export const register = async (req, res, next) => {
@@ -33,7 +36,11 @@ export const register = async (req, res, next) => {
         if (!fullName || !normalizedEmail || !password || !phone || !birthday) {
             return res.status(400).json({ success: false, message: 'Please provide all fields' });
         }
+<<<<<<< HEAD
         if (!/^[\p{L}\p{M}\s.'-]{3,}$/u.test(String(fullName).trim())) {
+=======
+        if (!/^[a-zA-Z\s]{3,}$/.test(fullName)) {
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
             return res.status(400).json({ success: false, message: 'Full name must be at least 3 characters and contain only letters and spaces' });
         }
 
@@ -73,7 +80,14 @@ export const register = async (req, res, next) => {
             { upsert: true, new: true, setDefaultsOnInsert: true }
         );
 
+<<<<<<< HEAD
         const transporter = createMailTransporter();
+=======
+        const transporter = nodemailer.createTransport({
+            service: process.env.EMAIL_SERVICE || 'gmail',
+            auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
+        });
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
         await transporter.sendMail({
             from: `"NearbyMe.lk" <${process.env.EMAIL_USER}>`,
@@ -171,7 +185,14 @@ export const resendRegistrationOtp = async (req, res, next) => {
         pending.lastSentAt = new Date();
         await pending.save();
 
+<<<<<<< HEAD
         const transporter = createMailTransporter();
+=======
+        const transporter = nodemailer.createTransport({
+            service: process.env.EMAIL_SERVICE || 'gmail',
+            auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
+        });
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         await transporter.sendMail({
             from: `"NearbyMe.lk" <${process.env.EMAIL_USER}>`,
             to: normalizedEmail,
@@ -188,11 +209,18 @@ export const resendRegistrationOtp = async (req, res, next) => {
 // @route   POST /api/auth/login
 export const login = async (req, res, next) => {
     try {
+<<<<<<< HEAD
         const emailAddress = String(req.body.email || '').trim().toLowerCase();
         const { password } = req.body;
 
         // Check for user using a normalized email address.
         const user = await User.findOne({ email: emailAddress }).select('+password');
+=======
+        const { email, password } = req.body;
+
+        // Check for user
+        const user = await User.findOne({ email }).select('+password');
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
         if (!user) {
             return res.status(401).json({ success: false, message: 'Invalid credentials' });
@@ -216,7 +244,11 @@ export const login = async (req, res, next) => {
         // JWT Token එකක් සෑදීම
         const token = jwt.sign(
             { id: user._id, role: user.role || 'user' },
+<<<<<<< HEAD
             process.env.JWT_SECRET,
+=======
+            process.env.JWT_SECRET || 'secret_key',
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
             { expiresIn: '1d' }
         );
 
@@ -258,15 +290,32 @@ export const forgotPassword = async (req, res, next) => {
 
         const resetUrl = `http://localhost:5173/reset-password?token=${resetToken}`;
 
+<<<<<<< HEAD
         const transporter = createMailTransporter();
 
         const mailOptions = {
             from: `"nearbyme.lk Support" <${process.env.EMAIL_USER}>`,
+=======
+        const transporter = nodemailer.createTransport({
+            service: process.env.EMAIL_SERVICE,
+            auth: {
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASS
+            }
+        });
+
+        const mailOptions = {
+            from: `"Holiday.lk Support" <${process.env.EMAIL_USER}>`,
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
             to: user.email,
             subject: 'Password Reset Request',
             html: `
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 10px;">
+<<<<<<< HEAD
                     <h2 style="color: #333; text-align: center;">nearbyme.lk Password Reset</h2>
+=======
+                    <h2 style="color: #333; text-align: center;">Holiday.lk Password Reset</h2>
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                     <p>Hello ${user.fullName},</p>
                     <p>You are receiving this email because you (or someone else) have requested the reset of a password for your account.</p>
                     <p>Please click on the following link to complete the process:</p>
@@ -276,7 +325,11 @@ export const forgotPassword = async (req, res, next) => {
                     <p>If you did not request this, please ignore this email and your password will remain unchanged.</p>
                     <p>This link will expire in 30 minutes.</p>
                     <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+<<<<<<< HEAD
                     <p style="font-size: 12px; color: #777; text-align: center;">&copy; 2026 nearbyme.lk. All rights reserved.</p>
+=======
+                    <p style="font-size: 12px; color: #777; text-align: center;">&copy; 2026 Holiday.lk. All rights reserved.</p>
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                 </div>
             `
         };
@@ -328,6 +381,7 @@ export const resetPassword = async (req, res, next) => {
 
 // @desc    Google Login
 // @route   POST /api/auth/google-login
+<<<<<<< HEAD
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '449753405119-gvvkuuti3kpufvnhultf34v4o4c4ejb0.apps.googleusercontent.com';
 
 // Verifies the Google sign-in with Google itself. Email / name are taken ONLY from the verified
@@ -376,6 +430,14 @@ export const googleLogin = async (req, res, next) => {
         const fullName = String(profile.name || email.split('@')[0]).slice(0, 80);
 
         let user = await User.findOne({ email });
+=======
+export const googleLogin = async (req, res, next) => {
+    try {
+        const { fullName, email } = req.body;
+
+        let user = await User.findOne({ email });
+
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         if (!user) {
             const salt = await bcrypt.genSalt(10);
             const randomPassword = crypto.randomBytes(20).toString('hex');
@@ -384,14 +446,22 @@ export const googleLogin = async (req, res, next) => {
             user = await User.create({
                 fullName,
                 email,
+<<<<<<< HEAD
                 password: hashedPassword,
                 isEmailVerified: true
+=======
+                password: hashedPassword
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
             });
         }
 
         const token = jwt.sign(
             { id: user._id, role: user.role || 'user' },
+<<<<<<< HEAD
             process.env.JWT_SECRET,
+=======
+            process.env.JWT_SECRET || 'secret_key',
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
             { expiresIn: '1d' }
         );
 
@@ -399,7 +469,10 @@ export const googleLogin = async (req, res, next) => {
             success: true,
             message: 'Google login successful',
             token: token,
+<<<<<<< HEAD
             picture: profile.picture || '',
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
             user: {
                 id: user._id,
                 fullName: user.fullName,
@@ -502,6 +575,7 @@ export const updateProfile = async (req, res, next) => {
     }
 };
 
+<<<<<<< HEAD
 // ── Shared helpers for social sign-in ───────────────────────────────────────────
 const GRAPH_VERSION = process.env.FACEBOOK_GRAPH_VERSION || 'v25.0';
 const escapeRegex = (v) => String(v).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -656,5 +730,80 @@ export const appleLogin = async (req, res) => {
     } catch (error) {
         console.error('Apple Login Error:', error.message);
         return fail(500, 'SERVER_ERROR', 'Apple sign-in could not be completed. Please try again in a moment.');
+=======
+// @desc    Facebook Login
+// @route   POST /api/auth/facebook-login
+export const facebookLogin = async (req, res) => {
+    try {
+        const { email, name, fullName, userID } = req.body;
+        const userName = name || fullName || 'Facebook User';
+        const userEmail = email || `${userID || Date.now()}@facebook.com`;
+
+        let user = await User.findOne({ $or: [{ email: userEmail }, { facebookId: userID }] });
+
+        if (!user) {
+            const salt = await bcrypt.genSalt(10);
+            const randomPassword = crypto.randomBytes(20).toString('hex');
+            const hashedPassword = await bcrypt.hash(randomPassword, salt);
+
+            user = await User.create({
+                fullName: userName,
+                email: userEmail,
+                password: hashedPassword,
+                facebookId: userID || '',
+                role: 'user',
+                sellerStatus: 'approved'
+            });
+        }
+
+        const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET || 'secret_key', {
+            expiresIn: '7d',
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Facebook login successful",
+            token,
+            user: {
+                id: user._id,
+                fullName: user.fullName,
+                email: user.email,
+                role: user.role
+            }
+        });
+
+    } catch (error) {
+        console.error("Facebook Login Error:", error);
+        return res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// @desc Apple Login (provider callback payload must be verified by Apple in production)
+export const appleLogin = async (req, res) => {
+    try {
+        const { fullName, email, appleId, identityToken } = req.body;
+        const claims = identityToken ? jwt.decode(identityToken) : null;
+        const resolvedAppleId = appleId || claims?.sub || '';
+        const userEmail = email || claims?.email || (resolvedAppleId ? `${resolvedAppleId}@privaterelay.appleid.com` : '');
+        if (!userEmail) return res.status(400).json({ success: false, message: 'Apple identity did not include an email/subject.' });
+        let user = await User.findOne({ $or: [{ email: userEmail }, ...(resolvedAppleId ? [{ appleId: resolvedAppleId }] : [])] });
+        if (!user) {
+            const password = await bcrypt.hash(crypto.randomBytes(20).toString('hex'), 10);
+            user = await User.create({
+                fullName: fullName || claims?.name || 'Apple User',
+                email: userEmail,
+                password,
+                appleId: resolvedAppleId,
+                role: 'user',
+                sellerStatus: 'approved'
+            });
+        }
+        const token = jwt.sign({ id: user._id, role: user.role || 'user' }, process.env.JWT_SECRET || 'secret_key', { expiresIn: '7d' });
+        return res.status(200).json({ success: true, message: 'Apple login successful', token,
+            user: { id: user._id, fullName: user.fullName, email: user.email, role: user.role || 'user' } });
+    } catch (error) {
+        console.error('Apple Login Error:', error);
+        return res.status(500).json({ success: false, message: error.message });
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     }
 };

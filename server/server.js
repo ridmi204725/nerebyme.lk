@@ -25,6 +25,7 @@ import adminRoutes from './routes/adminRoutes.js';
 import sellerRoutes from './routes/sellerRoutes.js';
 import reviewRoutes from './routes/reviewRoutes.js';
 import itemRoutes from './routes/itemRoutes.js';
+<<<<<<< HEAD
 import clubRoutes from './routes/clubRoutes.js';
 import uploadRoutes, { UPLOAD_DIR } from './routes/uploadRoutes.js';
 import mongoose from 'mongoose';
@@ -35,6 +36,8 @@ import { getShowcase } from './controllers/homeController.js';
 import { submitFeedback } from './controllers/feedbackController.js';
 import { verifyToken } from './middleware/authMiddleware.js';
 import { buildItemQuery } from './utils/itemQuery.js';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 import errorHandler from './middleware/errorHandler.js';
 
 // Model එක import කරගැනීම (ඔබේ database model එක ඇතිနေရာට අනුව මෙය වෙනස් විය හැක)
@@ -55,8 +58,11 @@ if (!process.env.JWT_SECRET) {
 
 // Connect to Database
 connectDB();
+<<<<<<< HEAD
 // import photos that were uploaded before into the database (runs once the DB is connected)
 mongoose.connection.once('open', () => { migrateDiskUploads(UPLOAD_DIR); });
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 const app = express();
 const server = http.createServer(app);
@@ -95,10 +101,13 @@ app.use((req, res, next) => {
     next();
 });
 
+<<<<<<< HEAD
 // Uploaded photos / videos (served publicly)
 app.get(['/uploads/:filename'], serveUpload);                                   // from the database
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d', setHeaders: (res) => res.set('Cross-Origin-Resource-Policy', 'cross-origin') }));   // old files on disk
 
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 // Routes Middleware Stack
 app.use('/api/auth', authRoutes);
 app.use('/api/restaurants', restaurantRoutes);
@@ -111,6 +120,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/seller', sellerRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/items', itemRoutes);
+<<<<<<< HEAD
 app.use('/api/clubs', clubRoutes);
 app.use('/api/uploads', uploadRoutes);
 app.use('/api/assistant', assistantRoutes);
@@ -131,14 +141,110 @@ const listItems = async (req, res) => {
                 .catch((err) => console.error('Search count update error:', err.message));
         }
         res.status(200).json({ success: true, count: items.length, data: items });
+=======
+
+// ── HOTELS & ITEMS GET ENDPOINTS (404 දෝෂය මඟහරවා ගැනීමට මෙහි එකතු කරන ලදී) ──
+
+const escapeRegex = (value = '') => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const addHotelFilters = (query, category, hotelType, hotelTier) => {
+    if (!(category === 'hotels' || category === 'hotel')) return;
+    if (!hotelType && !hotelTier) return;
+
+    let hotelFilter;
+    if (hotelType && hotelTier) {
+        hotelFilter = {
+            $or: [
+                { hotelType: { $regex: `^${escapeRegex(hotelType)}$`, $options: 'i' }, hotelTier: { $regex: `^${escapeRegex(hotelTier)}$`, $options: 'i' } },
+                { subCategory: { $regex: `^${escapeRegex(hotelType)}\\s${escapeRegex(hotelTier)}$`, $options: 'i' } }
+            ]
+        };
+    } else if (hotelType) {
+        hotelFilter = {
+            $or: [
+                { hotelType: { $regex: `^${escapeRegex(hotelType)}$`, $options: 'i' } },
+                { subCategory: { $regex: `^${escapeRegex(hotelType)}\\s`, $options: 'i' } }
+            ]
+        };
+    } else {
+        hotelFilter = {
+            $or: [
+                { hotelTier: { $regex: `^${escapeRegex(hotelTier)}$`, $options: 'i' } },
+                { subCategory: { $regex: `^(Indoor|Outdoor)\\s${escapeRegex(hotelTier)}$`, $options: 'i' } }
+            ]
+        };
+    }
+
+    query.$and = query.$and || [];
+    query.$and.push(hotelFilter);
+};
+
+app.get('/api/hotels', async (req, res) => {
+    try {
+        const { category, isApproved, district, city, subCategory, hotelType, hotelTier, search } = req.query;
+        const query = {};
+
+        if (category) query.category = category;
+        query.isApproved = isApproved === 'false' ? false : true;
+        if (district) query.district = district;
+        if (city) query.location = city;
+        if (subCategory) query.subCategory = { $regex: new RegExp(`^${escapeRegex(subCategory)}$`, 'i') };
+        addHotelFilters(query, category, hotelType, hotelTier);
+
+        if (search) {
+            const searchFilter = { $or: [
+                    { name: { $regex: search, $options: 'i' } },
+                    { location: { $regex: search, $options: 'i' } }
+                ]};
+            query.$and = query.$and || [];
+            query.$and.push(searchFilter);
+        }
+
+        const items = await Item.find(query);
+        res.status(200).json({ success: true, data: items });
+    } catch (err) {
+        res.status(500).json({ success: false, message: err.message });
+    }
+});
+
+app.get('/api/items', async (req, res) => {
+    try {
+        const { category, isApproved, district, city, subCategory, hotelType, hotelTier, search } = req.query;
+        const query = {};
+
+        if (category) query.category = category;
+        if (isApproved === 'false') query.isApproved = false;
+        else if (isApproved === 'all') { /* admin-only use */ }
+        else query.isApproved = true;
+        if (district) query.district = district;
+        if (city) query.location = city;
+        if (subCategory) query.subCategory = { $regex: new RegExp(`^${escapeRegex(subCategory)}$`, 'i') };
+        addHotelFilters(query, category, hotelType, hotelTier);
+
+        if (search) {
+            const searchFilter = { $or: [
+                    { name: { $regex: search, $options: 'i' } },
+                    { location: { $regex: search, $options: 'i' } }
+                ]};
+            query.$and = query.$and || [];
+            query.$and.push(searchFilter);
+        }
+
+        const items = await Item.find(query);
+        res.status(200).json({ success: true, data: items });
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     } catch (err) {
         console.error('Items API Error:', err);
         res.status(500).json({ success: false, message: err.message });
     }
+<<<<<<< HEAD
 };
 
 app.get('/api/hotels', listItems);
 app.get('/api/items', listItems);
+=======
+});
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 app.use(errorHandler);
 

@@ -46,7 +46,11 @@ const COMMON_MESSAGES = {
   'ගිණුම තෝරාගැනීම සාර්ථකයි!': 'accountSelected',
   'Review එක යැවීමේදී දෝෂයක් ඇති විය.': 'commentFailed',
   'ඔබේ review එක සාර්ථකව එකතු කරන ලදී!': 'commentAdded',
+<<<<<<< HEAD
   'Submission successful! Your listing has been submitted for Admin approval. You will get +1 point once it is approved.': 'listingSubmitted',
+=======
+  'Submission successful! Your listing has been submitted for Admin approval. You earned +1 point!': 'listingSubmitted',
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
   'Could not save package image': 'packageSaveFailed',
   'Select an approved item and choose an image.': 'selectApprovedImage'
 };

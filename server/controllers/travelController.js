@@ -1,5 +1,8 @@
 // 🔑 වෙනම Travel model එක වෙනුවට පොදු Item model එක import කරගන්න
+<<<<<<< HEAD
 import { escapeRegex } from '../constants/categories.js';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 import Item from '../models/Item.js';
 
 // @desc    Get all travel destinations
@@ -42,13 +45,22 @@ export const getTravelDestinations = async (req, res, next) => {
         // 6. Search Query Filter (Name හෝ Location අනුව)
         if (search && search.trim() !== '') {
             query.$or = [
+<<<<<<< HEAD
                 { name: { $regex: escapeRegex(String(search)), $options: 'i' } },
                 { location: { $regex: escapeRegex(String(search)), $options: 'i' } }
+=======
+                { name: { $regex: search, $options: 'i' } },
+                { location: { $regex: search, $options: 'i' } }
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
             ];
 
             // සෙවුම් වාර ගණන (searchCount) පසුබිමෙන් වැඩි කිරීම
             Item.updateMany(
+<<<<<<< HEAD
                 { category: 'travel', name: { $regex: escapeRegex(String(search)), $options: 'i' } },
+=======
+                { category: 'travel', name: { $regex: search, $options: 'i' } },
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                 { $inc: { searchCount: 1 } }
             ).catch(err => console.error("Error updating travel search count:", err));
         }

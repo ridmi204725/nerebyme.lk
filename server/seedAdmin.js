@@ -31,7 +31,10 @@ const seedAdmin = async () => {
             email: email,
             password: hashedPassword,
             role: 'admin',
+<<<<<<< HEAD
             isEmailVerified: true,
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
             phone: '0770000000',
             birthday: new Date('1990-01-01')
         });

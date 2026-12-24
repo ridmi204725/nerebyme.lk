@@ -29,7 +29,11 @@ const GoogleAccountModal = ({ isOpen, onClose, onSelect, savedAccounts, onAddAcc
                                     <FaGoogle className="text-[24px] text-[#4285F4]" />
                                 </div>
                                 <h2 className="text-[22px] font-bold text-[#202124]">Choose an account</h2>
+<<<<<<< HEAD
                                 <p className="text-[14px] text-[#5f6368] mt-1">to continue to nearbyme.lk</p>
+=======
+                                <p className="text-[14px] text-[#5f6368] mt-1">to continue to Holiday.lk</p>
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                             </div>
 
                             <div className="space-y-3 max-h-[350px] overflow-y-auto pr-1">
@@ -72,7 +76,11 @@ const GoogleAccountModal = ({ isOpen, onClose, onSelect, savedAccounts, onAddAcc
 
                         <div className="px-8 pb-6 text-center">
                             <p className="text-[12px] text-[#5f6368] leading-relaxed">
+<<<<<<< HEAD
                                 To continue, Google will share your name, email address, language preference, and profile picture with nearbyme.lk.
+=======
+                                To continue, Google will share your name, email address, language preference, and profile picture with Holiday.lk.
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                             </p>
                         </div>
                     </motion.div>

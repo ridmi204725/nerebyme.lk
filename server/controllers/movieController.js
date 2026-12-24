@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { escapeRegex } from '../constants/categories.js';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 import Item from '../models/Item.js'; // Item Model එක import කරන්න
 
 // @desc    Get all approved movie theaters
@@ -40,11 +43,19 @@ export const getTheaters = async (req, res) => {
 
     // 6. Search query filter & Search Count Incrementor
     if (search && search.trim() !== '') {
+<<<<<<< HEAD
       query.name = { $regex: escapeRegex(String(search)), $options: 'i' };
 
       // Increment searchCount in the background
       Item.updateMany(
         { category: { $in: ['movie-theater', 'movie-theaters'] }, name: { $regex: escapeRegex(String(search)), $options: 'i' } },
+=======
+      query.name = { $regex: search, $options: 'i' };
+
+      // Increment searchCount in the background
+      Item.updateMany(
+        { category: { $in: ['movie-theater', 'movie-theaters'] }, name: { $regex: search, $options: 'i' } },
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         { $inc: { searchCount: 1 } }
       ).catch(err => console.error("Error updating theater search count:", err));
     }

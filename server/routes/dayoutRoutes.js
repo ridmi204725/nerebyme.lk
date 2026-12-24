@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { escapeRegex } from '../constants/categories.js';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 import express from 'express';
 // 🔑 Import the verifyToken middleware (make sure to provide the correct path where the middleware is located in your project)
 import { verifyToken, verifyAdmin } from '../middleware/authMiddleware.js';
@@ -46,9 +49,15 @@ router.get('/', async (req, res) => {
 
     // 6. Search Filter & Search Count Incrementor
     if (search && search.trim() !== '') {
+<<<<<<< HEAD
       query.name = { $regex: escapeRegex(String(search)), $options: 'i' };
 
       let searchUpdateQuery = { name: { $regex: escapeRegex(String(search)), $options: 'i' }, category: 'dayout' };
+=======
+      query.name = { $regex: search, $options: 'i' };
+
+      let searchUpdateQuery = { name: { $regex: search, $options: 'i' }, category: 'dayout' };
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
       Item.updateMany(searchUpdateQuery, { $inc: { searchCount: 1 } })
         .catch(err => console.error("Error updating dayout search count:", err));
     }

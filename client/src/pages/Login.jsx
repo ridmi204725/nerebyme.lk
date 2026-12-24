@@ -11,7 +11,10 @@ import { API_BASE_URL } from '../utils/api';
 import bluePlantIllustration from '../assets/blue-plant-illustration.png';
 import GoogleAccountModal from '../components/GoogleAccountModal';
 import { notify } from '../utils/notifications';
+<<<<<<< HEAD
 import { googleSignIn, facebookSignIn, appleSignIn, saveSession, ensureGoogleSdk, ensureFacebookSdk, ensureAppleSdk } from '../utils/socialAuth';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 const Login = () => {
     const navigate = useNavigate();
@@ -90,11 +93,34 @@ const Login = () => {
         localStorage.setItem('appleSavedAccounts', JSON.stringify(appleSavedAccounts));
     }, [appleSavedAccounts]);
 
+<<<<<<< HEAD
     // preload the Facebook / Apple SDKs so the pop-up opens instantly when a button is clicked
     useEffect(() => {
         ensureGoogleSdk().catch(() => {});
         if (import.meta.env.VITE_FACEBOOK_APP_ID) ensureFacebookSdk().catch(() => {});
         if (import.meta.env.VITE_APPLE_CLIENT_ID) ensureAppleSdk().catch(() => {});
+=======
+    useEffect(() => {
+        const fbAppId = import.meta.env.VITE_FACEBOOK_APP_ID;
+        if (fbAppId && !document.getElementById('facebook-jssdk')) {
+            window.fbAsyncInit = () => {
+                window.FB.init({ appId: fbAppId, cookie: true, xfbml: true, version: 'v19.0' });
+            };
+            const script = document.createElement('script');
+            script.id = 'facebook-jssdk';
+            script.async = true;
+            script.defer = true;
+            script.src = 'https://connect.facebook.net/en_US/sdk.js';
+            document.body.appendChild(script);
+        }
+        if (import.meta.env.VITE_APPLE_CLIENT_ID && !document.getElementById('appleid-auth-script')) {
+            const script = document.createElement('script');
+            script.id = 'appleid-auth-script';
+            script.src = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js';
+            script.async = true;
+            document.body.appendChild(script);
+        }
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     }, []);
 
     const translations = {
@@ -172,6 +198,7 @@ const Login = () => {
         }
     };
 
+<<<<<<< HEAD
     // Where to go after any successful sign-in
     const goAfterLogin = (user) => {
         setTimeout(() => {
@@ -181,6 +208,8 @@ const Login = () => {
     };
 
     // Google: opens the normal Google pop-up; the SERVER verifies the token and returns our own session
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     const handleGoogleLoginTrigger = () => {
         if (savedAccounts.length > 0) {
             setIsGoogleModalOpen(true);
@@ -189,6 +218,7 @@ const Login = () => {
         }
     };
 
+<<<<<<< HEAD
     const triggerRealGoogleLogin = async (loginHint) => {
         try {
             const data = await googleSignIn(loginHint);
@@ -216,6 +246,106 @@ const Login = () => {
     const handleGoogleSelect = (account) => {
         setIsGoogleModalOpen(false);
         triggerRealGoogleLogin(account.email);
+=======
+    const triggerRealGoogleLogin = () => {
+        const CLIENT_ID = "434749338448-0gaqr0ado21jnr4obahie9nnp5t6d1un.apps.googleusercontent.com";
+
+        if (window.google) {
+            window.google.accounts.id.initialize({
+                client_id: CLIENT_ID,
+                callback: async (response) => {
+                    const userData = decodeJwt(response.credential);
+
+                    try {
+                        const backendRes = await fetch(`${API_BASE_URL}/api/auth/google-login`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                fullName: userData.name,
+                                email: userData.email
+                            })
+                        });
+
+                        const backendData = await backendRes.json();
+
+                        if (backendRes.ok && backendData.token) {
+                            localStorage.setItem('token', backendData.token);
+                            localStorage.setItem('userRole', backendData.user?.role || 'user');
+                            localStorage.setItem('userEmail', userData.email);
+
+                            const userSpecificPointsKey = `userPoints_${userData.email}`;
+                            if (localStorage.getItem(userSpecificPointsKey) === null) {
+                                localStorage.setItem(userSpecificPointsKey, '0');
+                            }
+
+                            const newAccount = {
+                                name: userData.name,
+                                email: userData.email,
+                                profilePic: userData.picture,
+                                isSelected: true
+                            };
+
+                            setSavedAccounts(prev => {
+                                const updated = prev.find(acc => acc.email === newAccount.email)
+                                    ? prev : [...prev, newAccount];
+                                localStorage.setItem('googleSavedAccounts', JSON.stringify(updated));
+                                return updated;
+                            });
+
+                            setFormData(prev => ({ ...prev, email: userData.email }));
+                            setIsGoogleModalOpen(false);
+                            localStorage.setItem('registeredUser', userData.name);
+
+                            showNotification('success', 'Google හරහා පුරනය වීම සාර්ථකයි!');
+
+                            setTimeout(() => {
+                                if (backendData.user?.role === 'admin') {
+                                    navigate('/admin/dashboard');
+                                } else {
+                                    navigate(location.state?.from && location.state.from !== '/login' ? location.state.from : '/home', { replace: true });
+                                }
+                            }, 1000);
+
+                        } else {
+                            showNotification('error', backendData.message || backendData.error || 'Backend synchronization failed');
+                        }
+                    } catch (err) {
+                        console.error('Backend sync error:', err);
+                        showNotification('error', 'සර්වර් එක සමඟ සම්බන්ධ වීමේ දෝෂයක් ඇති විය.');
+                    }
+                }
+            });
+            window.google.accounts.id.prompt();
+        } else {
+            showNotification('error', "Google Sign-In තවමත් ಲೋඩ් වෙමින් පවතී. කරුණාකර పేජ් එක Refresh කර නැවත උත්සාහ කරන්න.");
+        }
+    };
+
+    const handleGoogleSelect = (account) => {
+        setSavedAccounts(prev => prev.map(acc => ({
+            ...acc,
+            isSelected: acc.email === account.email
+        })));
+
+        setFormData(prev => ({ ...prev, email: account.email }));
+        setIsGoogleModalOpen(false);
+        localStorage.setItem('userEmail', account.email);
+
+        const userSpecificPointsKey = `userPoints_${account.email}`;
+        if (localStorage.getItem(userSpecificPointsKey) === null) {
+            localStorage.setItem(userSpecificPointsKey, '0');
+        }
+
+        showNotification('success', 'ගිණුම තෝරාගැනීම සාර්ථකයි!');
+        setTimeout(() => {
+            const savedRole = localStorage.getItem('userRole') || 'user';
+            if (savedRole === 'admin') {
+                navigate('/admin/dashboard');
+            } else {
+                navigate(location.state?.from && location.state.from !== '/login' ? location.state.from : '/home', { replace: true });
+            }
+        }, 800);
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     };
 
     const handleAddAccount = () => {
@@ -224,6 +354,7 @@ const Login = () => {
     };
 
     const handleFacebookLoginTrigger = () => {
+<<<<<<< HEAD
         // Always re-authenticate with Meta; a saved browser profile is not proof of identity.
         triggerRealFacebookLogin();
     };
@@ -236,6 +367,67 @@ const Login = () => {
             goAfterLogin(user);
         } catch (error) {
             showNotification('error', error.message || 'Facebook sign-in failed.');
+=======
+        if (facebookSavedAccounts.length > 0) {
+            setIsFacebookModalOpen(true);
+        } else {
+            triggerRealFacebookLogin();
+        }
+    };
+
+    const triggerRealFacebookLogin = () => {
+        if (window.FB) {
+            window.FB.login((response) => {
+                if (response.authResponse) {
+                    window.FB.api('/me', { fields: 'name,email,picture' }, async (userInfo) => {
+                        try {
+                            const backendRes = await fetch(`${API_BASE_URL}/api/auth/facebook-login`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    fullName: userInfo.name,
+                                    email: userInfo.email || `${userInfo.id}@facebook.com`,
+                                    userID: userInfo.id
+                                })
+                            });
+
+                            const backendData = await backendRes.json();
+
+                            if (backendRes.ok && backendData.token) {
+                                localStorage.setItem('token', backendData.token);
+                                localStorage.setItem('userRole', backendData.user?.role || 'user');
+                                localStorage.setItem('userEmail', userInfo.email || backendData.user.email);
+                                localStorage.setItem('registeredUser', userInfo.name);
+
+                                const newAccount = {
+                                    name: userInfo.name,
+                                    email: userInfo.email || `${userInfo.id}@facebook.com`,
+                                    profilePic: userInfo.picture?.data?.url || "",
+                                    isSelected: true
+                                };
+
+                                setFacebookSavedAccounts(prev => {
+                                    const updated = prev.find(acc => acc.email === newAccount.email) ? prev : [...prev, newAccount];
+                                    localStorage.setItem('facebookSavedAccounts', JSON.stringify(updated));
+                                    return updated;
+                                });
+
+                                showNotification('success', 'Facebook හරහා පුරනය වීම සාර්ථකයි!');
+                                setTimeout(() => navigate('/welcome'), 1000);
+                            } else {
+                                showNotification('error', backendData.message || 'Facebook login failed');
+                            }
+                        } catch (err) {
+                            console.error('Facebook backend sync error:', err);
+                        }
+                    });
+                } else {
+                    showNotification('error', 'Facebook login was cancelled or not authorized.');
+                }
+            }, { scope: 'public_profile,email' });
+        } else {
+            showNotification('error', "Facebook SDK is not loaded yet.");
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         }
     };
 
@@ -248,6 +440,7 @@ const Login = () => {
         setIsFacebookModalOpen(false);
         localStorage.setItem('userEmail', account.email);
         showNotification('success', 'ගිණුම තෝරාගැනීම සාර්ථකයි!');
+<<<<<<< HEAD
         navigate('/home', { replace: true });
     };
 
@@ -262,6 +455,58 @@ const Login = () => {
             const user = saveSession(data);
             showNotification('success', 'Apple Sign-In successful!');
             goAfterLogin(user);
+=======
+        setTimeout(() => navigate('/welcome'), 800);
+    };
+
+    const handleAppleLoginTrigger = () => {
+        if (appleSavedAccounts.length > 0) {
+            setIsAppleModalOpen(true);
+        } else {
+            triggerRealAppleLogin();
+        }
+    };
+
+    const triggerRealAppleLogin = async () => {
+        const clientId = import.meta.env.VITE_APPLE_CLIENT_ID;
+        const redirectURI = import.meta.env.VITE_APPLE_REDIRECT_URI || `${window.location.origin}/login`;
+
+        if (!clientId) {
+            showNotification('error', 'Apple Sign-In is not configured. Add VITE_APPLE_CLIENT_ID and VITE_APPLE_REDIRECT_URI to the client .env file.');
+            return;
+        }
+
+        try {
+            if (!window.AppleID) {
+                showNotification('error', 'Apple Sign-In is still loading. Please try again.');
+                return;
+            }
+            window.AppleID.auth.init({
+                clientId,
+                scope: 'name email',
+                redirectURI,
+                usePopup: true
+            });
+            const response = await window.AppleID.auth.signIn();
+            const idToken = response?.authorization?.id_token;
+            const code = response?.authorization?.code;
+            if (!idToken) throw new Error('Apple did not return an identity token.');
+
+            const backendRes = await fetch(`${API_BASE_URL}/api/auth/apple-login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ identityToken: idToken, authorizationCode: code })
+            });
+            const backendData = await backendRes.json();
+            if (!backendRes.ok || !backendData.token) throw new Error(backendData.message || 'Apple login failed.');
+
+            localStorage.setItem('token', backendData.token);
+            localStorage.setItem('userRole', backendData.user?.role || 'user');
+            localStorage.setItem('userEmail', backendData.user?.email || '');
+            localStorage.setItem('registeredUser', backendData.user?.fullName || 'Apple User');
+            showNotification('success', 'Apple Sign-In successful!');
+            setTimeout(() => navigate('/welcome'), 700);
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         } catch (err) {
             console.error('Apple login error:', err);
             showNotification('error', err.message || 'Apple Sign-In failed.');

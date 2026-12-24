@@ -5,8 +5,11 @@ import { API_BASE_URL } from '../utils/api';
 import { notify } from '../utils/notifications';
 import { HOTEL_TYPES, HOTEL_TIERS, getHotelCategories, getLegacyHotelMeta } from '../utils/hotelCategories';
 import { FaEdit, FaTrash, FaCheckCircle, FaClock, FaSearch, FaExclamationTriangle, FaChevronLeft, FaChevronRight, FaPlus, FaImages, FaMapMarkedAlt, FaFacebook, FaInstagram, FaTripadvisor, FaStar, FaBed, FaUtensils, FaCalendarAlt, FaUsers } from 'react-icons/fa';
+<<<<<<< HEAD
 import SafeImage from '../components/SafeImage';
 import UploadPhotoButton from '../components/UploadPhotoButton';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 const CATEGORIES = [
     { id: 'food-hub', label: 'FoodHub' },
@@ -628,7 +631,11 @@ export default function EditPlacePage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
+<<<<<<< HEAD
                         <label className="block text-sm font-semibold mb-2 text-gray-300">Cover Image (paste a link or upload a photo)</label>
+=======
+                        <label className="block text-sm font-semibold mb-2 text-gray-300">Cover Image URL</label>
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                         <input
                             type="text"
                             name="image"
@@ -637,10 +644,13 @@ export default function EditPlacePage() {
                             placeholder="https://image-link.com/photo.jpg"
                             className="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-blue-500"
                         />
+<<<<<<< HEAD
                         <div className="mt-2 flex items-center gap-3 flex-wrap">
                             <UploadPhotoButton onUploaded={(url) => setFormData(prev => ({ ...prev, image: url }))} label="Upload cover photo" />
                             {formData.image && <SafeImage src={formData.image} alt="" className="h-12 w-20 object-cover rounded-lg border border-gray-700" />}
                         </div>
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                     </div>
                     <div>
                         <label className="block text-sm font-semibold mb-2 text-gray-300">Price / Rate (Rs.)</label>
@@ -729,7 +739,10 @@ export default function EditPlacePage() {
                                 onChange={e => setPkgImage(e.target.value)}
                                 className="bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-white text-xs"
                             />
+<<<<<<< HEAD
                             <UploadPhotoButton onUploaded={(url) => setPkgImage(url)} label="Upload room photo" />
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                             <button
                                 type="button"
                                 onClick={handleAddCustomItem}
@@ -752,7 +765,11 @@ export default function EditPlacePage() {
                                     <div key={index} className="bg-gray-900 border border-gray-800 p-3 rounded-xl flex flex-col justify-between space-y-2">
                                         {pkg.image && (
                                             <div className="w-full h-28 rounded-lg overflow-hidden bg-gray-950 border border-gray-800">
+<<<<<<< HEAD
                                                 <SafeImage src={pkg.image} alt={pkg.name} className="w-full h-full object-cover" />
+=======
+                                                <img src={pkg.image} alt={pkg.name} className="w-full h-full object-cover" />
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                                             </div>
                                         )}
                                         <div className="space-y-1">
@@ -790,7 +807,10 @@ export default function EditPlacePage() {
                                 onChange={e => setFoodMenuInputUrl(e.target.value)}
                                 className="flex-1 bg-gray-900 border border-gray-700 rounded-xl px-4 py-2.5 text-white text-xs focus:outline-none focus:border-blue-500"
                             />
+<<<<<<< HEAD
                             <UploadPhotoButton multiple onUploaded={(url) => setFoodMenuPhotos(prev => [...prev, url])} label="Upload menu photos" />
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                             <button
                                 type="button"
                                 onClick={handleAddFoodMenuPhoto}
@@ -805,7 +825,11 @@ export default function EditPlacePage() {
                                 {foodMenuPhotos.map((photoUrl, index) => (
                                     <div key={index} className="relative bg-gray-900 border border-gray-800 p-2 rounded-2xl group">
                                         <div className="h-32 w-full rounded-xl overflow-hidden bg-gray-950 border border-gray-800">
+<<<<<<< HEAD
                                             <SafeImage src={photoUrl} alt={`Menu ${index + 1}`} className="w-full h-full object-cover" />
+=======
+                                            <img src={photoUrl} alt={`Menu ${index + 1}`} className="w-full h-full object-cover" />
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                                         </div>
                                         <button
                                             type="button"
@@ -845,7 +869,10 @@ export default function EditPlacePage() {
                             <input type="text" value={galleryInputUrl} onChange={e => setGalleryInputUrl(e.target.value)}
                                    placeholder="Paste Function / Event package image URL"
                                    className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white text-xs focus:outline-none focus:border-violet-500" />
+<<<<<<< HEAD
                             <UploadPhotoButton multiple onUploaded={(url) => setFormData(prev => ({ ...prev, packageImages: [...(prev.packageImages || []), { url, title: 'Function / Event Package', description: '' }] }))} label="Upload package photos" />
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                             <button type="button" onClick={handleAddFunctionPackage}
                                     className="bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-bold py-2.5 px-5 rounded-xl text-xs flex items-center justify-center gap-2">
                                 <FaPlus size={11} /> Add Package Image
@@ -857,7 +884,11 @@ export default function EditPlacePage() {
                                     const url = typeof pkg === 'string' ? pkg : (pkg?.url || pkg?.image || '');
                                     return (
                                         <div key={index} className="bg-slate-900 border border-slate-800 rounded-2xl p-2 relative">
+<<<<<<< HEAD
                                             <SafeImage src={url} alt={`Function package ${index + 1}`} className="w-full h-40 object-cover rounded-xl" />
+=======
+                                            <img src={url} alt={`Function package ${index + 1}`} className="w-full h-40 object-cover rounded-xl" />
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                                             <button type="button" onClick={() => handleRemoveFunctionPackage(index)}
                                                     className="absolute top-4 right-4 bg-rose-600 hover:bg-rose-500 text-white p-2 rounded-lg">
                                                 <FaTrash size={11} />
@@ -999,7 +1030,11 @@ export default function EditPlacePage() {
                                     className="hover:bg-blue-950/40 transition-colors cursor-pointer"
                                 >
                                     <td className="p-3 flex items-center gap-3">
+<<<<<<< HEAD
                                         <SafeImage src={item.image || 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=100'} alt="" className="w-10 h-10 object-cover rounded-lg shrink-0 border border-gray-700" />
+=======
+                                        <img src={item.image || 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=100'} alt="" className="w-10 h-10 object-cover rounded-lg shrink-0 border border-gray-700" />
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                                         <div>
                                             <p className="font-bold text-white max-w-[180px] truncate">{item.name || item.title}</p>
                                             <p className="text-[10px] text-gray-400">Price: Rs. {item.price || 'N/A'}</p>

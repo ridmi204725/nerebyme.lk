@@ -7,6 +7,7 @@ import {
   normalizeLegacyHotelCategory,
   HOTEL_CATEGORIES
 } from '../constants/hotelCategories.js';
+<<<<<<< HEAD
 import { categoryMatchValues, normalizeCategory, escapeRegex } from '../constants/categories.js';
 import { sanitizeItemPayload, cleanMediaList } from '../utils/itemPayload.js';
 import { SEARCH_FIELDS } from '../utils/itemQuery.js';
@@ -16,6 +17,11 @@ export const createItem = async (req, res) => {
   try {
     const isAdminRequest = Boolean(req.user && (req.user.role === 'admin' || req.user.userRole === 'admin'));
     const cleanBody = sanitizeItemPayload(req.body, { allowAdminFields: isAdminRequest });
+=======
+// @desc    Create new item
+export const createItem = async (req, res) => {
+  try {
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     const {
       name,
       location,
@@ -39,7 +45,11 @@ export const createItem = async (req, res) => {
       roomTypes,
       amenities,
       ...extraFields
+<<<<<<< HEAD
     } = cleanBody;
+=======
+    } = req.body;
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
     if (!name || name.trim().length < 3) {
       return res.status(400).json({ success: false, message: "Name/Title must be at least 3 characters long." });
@@ -94,10 +104,15 @@ export const createItem = async (req, res) => {
       ticketPrice: cleanPrice,
       contact: contact.trim(),
       image: image || 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=500',
+<<<<<<< HEAD
       ...extraFields,
       isApproved: finalApprovalStatus,
       status: finalStatus,
       pointsAwarded: false, // the point is given only after approval (see utils/pointsHelper.js)
+=======
+      isApproved: finalApprovalStatus,
+      status: finalStatus,
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
       createdBy: req.user ? (req.user.id || req.user._id) : null,
       facilities: processedFacilities || [],
       roomTypes: processedRoomTypes || [],
@@ -106,6 +121,7 @@ export const createItem = async (req, res) => {
       mapUrl: mapUrl || '',
       aboutUs: aboutUs || '',
       movieType: movieType || 'public',
+<<<<<<< HEAD
       functionType: functionType || 'venue_booking',
       menu: menu || []
     });
@@ -118,6 +134,19 @@ export const createItem = async (req, res) => {
     if (req.user && (req.user.id || req.user._id)) {
       const me = await User.findById(req.user.id || req.user._id).select('points');
       userPoints = me ? me.points : 0;
+=======
+      menu: menu || [],
+      ...extraFields
+    });
+
+    let userPoints = 0;
+    if (req.user && (req.user.id || req.user._id)) {
+      const userId = req.user.id || req.user._id;
+      const updatedUser = await User.findByIdAndUpdate(userId, { $inc: { points: 1 } }, { new: true });
+      if (updatedUser) {
+        userPoints = updatedUser.points;
+      }
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     }
 
     return res.status(201).json({
@@ -136,11 +165,22 @@ export const createItem = async (req, res) => {
 export const getItems = async (req, res) => {
   try {
     const { category, search, status } = req.query;
+<<<<<<< HEAD
     const query = {};
 
     if (category && category !== 'All') {
       const values = categoryMatchValues(category);
       query.category = values.length > 1 ? { $in: values } : (values[0] || category);
+=======
+    let query = {};
+
+    if (category && category !== 'All') {
+      if (category === 'movie-theaters' || category === 'movie-theater') {
+        query.category = { $in: ['movie-theaters', 'movie-theater'] };
+      } else {
+        query.category = category;
+      }
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     }
 
     if (status && status !== 'all') {
@@ -148,8 +188,12 @@ export const getItems = async (req, res) => {
     }
 
     if (search && search.trim() !== '') {
+<<<<<<< HEAD
       const rx = new RegExp(escapeRegex(search.trim()), 'i');
       query.$or = ['name', 'title', 'location', 'district', 'subCategory', 'contact'].map((f) => ({ [f]: rx }));
+=======
+      query.name = { $regex: search,$options: 'i' };
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     }
 
     const items = await Item.find(query).populate('createdBy', 'fullName email phone role').sort({ createdAt: -1 });
@@ -202,7 +246,11 @@ export const updateItem = async (req, res) => {
       return res.status(400).json({ success: false, message: "Invalid Item ID format" });
     }
 
+<<<<<<< HEAD
     const updateData = sanitizeItemPayload(req.body, { allowAdminFields: true });
+=======
+    const updateData = { ...req.body };
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
     if (updateData.category === 'hotels') {
       const legacy = normalizeLegacyHotelCategory(updateData.subCategory);
@@ -217,8 +265,11 @@ export const updateItem = async (req, res) => {
     delete updateData._id;
     delete updateData.createdAt;
     delete updateData.updatedAt;
+<<<<<<< HEAD
     delete updateData.pointsAwarded; // only the approval helper may change this
     delete updateData.createdBy;
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
     if (updateData.status) {
       updateData.isApproved = updateData.status === 'approved';
@@ -236,9 +287,12 @@ export const updateItem = async (req, res) => {
       return res.status(404).json({ success: false, message: "Item not found" });
     }
 
+<<<<<<< HEAD
     // +1 point for the owner the first time the place becomes approved
     if (updatedItem.isApproved) await awardApprovalPoint(updatedItem._id);
 
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     return res.status(200).json({ success: true, message: "Item updated successfully", data: updatedItem });
   } catch (error) {
     console.error("Update Item Error Details:", error);
@@ -282,10 +336,14 @@ export const addReview = async (req, res) => {
     const reviewerName = String(user.fullName || req.body?.name || 'User').trim();
     const reviewerEmail = String(user.email || '').trim().toLowerCase();
 
+<<<<<<< HEAD
     const reviewMedia = cleanMediaList(req.body?.media, 4);
 
     const newReview = {
       media: reviewMedia,
+=======
+    const newReview = {
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
       name: reviewerName,
       userName: reviewerName,
       userEmail: reviewerEmail,
@@ -454,9 +512,12 @@ export const bulkApproveItems = async (req, res) => {
     }
 
     await Item.updateMany({ _id: { $in: ids } }, {$set: { isApproved: true, status: 'approved' } });
+<<<<<<< HEAD
     for (const itemId of ids) {
       if (mongoose.Types.ObjectId.isValid(itemId)) await awardApprovalPoint(itemId);
     }
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     return res.status(200).json({ success: true, message: `Successfully approved ${ids.length} items` });
   } catch (error) {
     console.error("Bulk Approve Error:", error);

@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { escapeRegex } from '../constants/categories.js';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 import Item from '../models/Item.js';
 
 export const getDayoutPackages = async (req, res) => {
@@ -38,11 +41,19 @@ export const getDayoutPackages = async (req, res) => {
 
     // 6. Search query filter & Search Count Incrementor
     if (search && search.trim() !== '') {
+<<<<<<< HEAD
       query.name = { $regex: escapeRegex(String(search)), $options: 'i' };
 
       // Increment searchCount in the background without blocking the performance/response line
       Item.updateMany(
         { category: 'dayout', name: { $regex: escapeRegex(String(search)), $options: 'i' } },
+=======
+      query.name = { $regex: search, $options: 'i' };
+
+      // Increment searchCount in the background without blocking the performance/response line
+      Item.updateMany(
+        { category: 'dayout', name: { $regex: search, $options: 'i' } },
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         { $inc: { searchCount: 1 } }
       ).catch(err => console.error("Error updating dayout search count:", err));
     }

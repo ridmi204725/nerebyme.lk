@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+<<<<<<< HEAD
 import { FaStar, FaHeart, FaMapMarkerAlt, FaUtensils, FaBuilding, FaUsers, FaShieldAlt, FaLightbulb, FaCalendarAlt, FaExternalLinkAlt } from 'react-icons/fa';
 import { SITE } from '../utils/siteConfig';
+=======
+import { FaStar, FaHeart, FaMapMarkerAlt, FaUtensils, FaBuilding, FaUsers, FaShieldAlt, FaLightbulb } from 'react-icons/fa';
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 const stats = [
   { label: 'Locations Listed', value: '2,400+' },
@@ -73,6 +77,7 @@ const AboutUs = () => {
             About nearbyme.lk
           </h1>
           <p className={`text-lg max-w-2xl mx-auto leading-relaxed transition-colors duration-300 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+<<<<<<< HEAD
             Sri Lanka's premier platform for discovering and booking lifestyle experiences, event venues, movie theaters, and food hubs — all in one place.
           </p>
         </motion.div>
@@ -90,6 +95,12 @@ const AboutUs = () => {
           </span>
         </motion.div>
 
+=======
+            Sri Lanka's premier platform for discovering and booking holiday experiences, event venues, movie theaters, and food hubs — all in one place.
+          </p>
+        </motion.div>
+
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
         {/* Stats */}
         <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -120,7 +131,11 @@ const AboutUs = () => {
             <FaUsers className="text-amber-400" /> Welcome to nearbyme.lk
           </h2>
           <p className={`mb-4 leading-relaxed transition-colors duration-300 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+<<<<<<< HEAD
             nearbyme.lk is Sri Lanka's premier platform for discovering and booking lifestyle experiences, event venues, movie theaters, and food hubs. Our mission is to connect users with the best local businesses and provide a seamless, enjoyable experience.
+=======
+            nearbyme.lk is Sri Lanka's premier platform for discovering and booking holiday experiences, event venues, movie theaters, and food hubs. Our mission is to connect users with the best local businesses and provide a seamless, enjoyable experience.
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
           </p>
           <p className={`leading-relaxed transition-colors duration-300 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
             Whether you are planning a grand wedding, a weekend getaway, a family day out, or just a movie night with friends, nearbyme.lk has everything you need — all in one place.

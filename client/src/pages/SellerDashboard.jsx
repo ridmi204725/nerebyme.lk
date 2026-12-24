@@ -6,8 +6,11 @@ import { motion } from 'framer-motion';
 import axios from 'axios';
 import { FaStore, FaPlusCircle, FaUtensils, FaMapMarkerAlt, FaCoins, FaCheckCircle, FaHourglassHalf, FaTimesCircle, FaEdit } from 'react-icons/fa';
 import { getTranslation } from '../utils/i18n';
+<<<<<<< HEAD
 import SafeImage from '../components/SafeImage';
 import UploadPhotoButton from '../components/UploadPhotoButton';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 const SRI_LANKA_DISTRICTS = [
   "Ampara", "Anuradhapura", "Badulla", "Batticaloa", "Colombo", "Galle", "Gampaha",
@@ -85,7 +88,11 @@ const SellerDashboard = () => {
         setUserPoints(res.data.points);
       }
 
+<<<<<<< HEAD
       notify('success', "Submission successful! Your listing has been submitted for Admin approval. You will get +1 point once it is approved.");
+=======
+      notify('success', "Submission successful! Your listing has been submitted for Admin approval. You earned +1 point!");
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
       setIsModalOpen(false);
       setFormData({
         name: '', category: 'food-hub', subCategory: 'Restaurant', location: '', district: 'Colombo',
@@ -174,9 +181,14 @@ const SellerDashboard = () => {
               </div>
 
               <div>
+<<<<<<< HEAD
                 <label className="text-xs font-semibold text-gray-400 block mb-1">Image (paste a link or upload a photo)</label>
                 <input placeholder="https://..." value={formData.image} onChange={e => setFormData({ ...formData, image: e.target.value })} className="w-full bg-[#161922] p-3 rounded-xl border border-gray-800 text-sm focus:outline-none focus:border-amber-500" />
               <div className="mt-2"><UploadPhotoButton onUploaded={(url) => setFormData(prev => ({ ...prev, image: url }))} label="Upload photo" /></div>
+=======
+                <label className="text-xs font-semibold text-gray-400 block mb-1">Image URL</label>
+                <input placeholder="https://..." value={formData.image} onChange={e => setFormData({ ...formData, image: e.target.value })} className="w-full bg-[#161922] p-3 rounded-xl border border-gray-800 text-sm focus:outline-none focus:border-amber-500" />
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
               </div>
             </div>
 
@@ -225,7 +237,11 @@ const SellerDashboard = () => {
                 className="bg-[#11131a] border border-gray-800 rounded-3xl overflow-hidden flex flex-col justify-between"
               >
                 <div className="relative h-40 w-full">
+<<<<<<< HEAD
                   <SafeImage src={item.image || 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500'} alt={item.name} className="w-full h-full object-cover" />
+=======
+                  <img src={item.image || 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500'} alt={item.name} className="w-full h-full object-cover" />
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                   
                   {/* Status Badge */}
                   <div className="absolute top-3 right-3">

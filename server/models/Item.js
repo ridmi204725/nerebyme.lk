@@ -47,6 +47,7 @@ const itemSchema = new mongoose.Schema({
     createdAt: { type: Date, default: Date.now }
   }],
 
+<<<<<<< HEAD
   // ── Common detail-page fields (all categories) ──
   // Social / web links: { website, facebook, instagram, tiktok, youtube, whatsapp, tripadvisor, other }
   socialLinks: { type: mongoose.Schema.Types.Mixed, default: {} },
@@ -72,6 +73,8 @@ const itemSchema = new mongoose.Schema({
   // Category specific fields (cuisine, price range per person, club dress code ...)
   details: { type: mongoose.Schema.Types.Mixed, default: {} },
 
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
   // Reviews Management
   reviews: [{
     name: { type: String, default: '' },
@@ -82,10 +85,13 @@ const itemSchema = new mongoose.Schema({
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
     userEmail: { type: String, default: '' },
     userName: { type: String, default: '' },
+<<<<<<< HEAD
     media: [{
       type: { type: String, enum: ['image', 'video'], default: 'image' },
       url: { type: String, required: true }
     }],
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
     createdAt: { type: Date, default: Date.now }
   }],
 

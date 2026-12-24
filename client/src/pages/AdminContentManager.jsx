@@ -4,7 +4,10 @@ import { API_BASE_URL } from '../utils/api';
 import { notify } from '../utils/notifications';
 import { FaArrowLeft, FaUpload, FaTrash, FaEdit, FaPlus, FaCheckCircle } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
+<<<<<<< HEAD
 import SafeImage from '../components/SafeImage';
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
 
 const CATEGORIES = [
   { value: 'food-hub', label: 'Food' },
@@ -91,7 +94,11 @@ export default function AdminContentManager() {
               <h2 className="text-xl font-bold mb-4">{selected.name} — Packages</h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
                 {(selected.packageImages || []).map(pkg => <div key={pkg._id} className="rounded-xl overflow-hidden bg-black/20 border border-white/10">
+<<<<<<< HEAD
                   <SafeImage src={pkg.url} className="w-full h-36 object-cover" alt={pkg.title}/>
+=======
+                  <img src={pkg.url} className="w-full h-36 object-cover" alt={pkg.title}/>
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                   <div className="p-3"><div className="font-semibold">{pkg.title}</div><p className="text-xs text-gray-400">{pkg.description}</p><button onClick={()=>setForm({...pkg})} className="mt-2 text-xs px-2 py-1 bg-blue-500/20 rounded"><FaEdit className="inline mr-1"/>Edit</button><button onClick={()=>remove(pkg._id)} className="mt-2 ml-2 text-xs px-2 py-1 bg-red-500/20 rounded"><FaTrash className="inline mr-1"/>Delete</button></div>
                 </div>)}
               </div>
@@ -102,7 +109,11 @@ export default function AdminContentManager() {
                   <label className="p-3 rounded-xl bg-black/30 border border-white/10 cursor-pointer"><FaUpload className="inline mr-2"/>Choose image<input type="file" accept="image/*" onChange={chooseFile} className="hidden"/></label>
                 </div>
                 <textarea value={form.description} onChange={e=>setForm({...form,description:e.target.value})} placeholder="Description" className="w-full mt-3 p-3 rounded-xl bg-black/30 border border-white/10"/>
+<<<<<<< HEAD
                 {form.url && <SafeImage src={form.url} className="mt-3 w-full max-w-md h-48 object-cover rounded-xl" alt="Preview"/>}
+=======
+                {form.url && <img src={form.url} className="mt-3 w-full max-w-md h-48 object-cover rounded-xl" alt="Preview"/>}
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
                 <div className="mt-4 flex gap-2"><button onClick={save} className="px-5 py-3 rounded-xl bg-emerald-500 font-bold"><FaPlus className="inline mr-2"/>{form._id?'Update':'Add'}</button><button onClick={()=>setForm({title:'',description:'',url:''})} className="px-5 py-3 rounded-xl bg-white/10">Clear</button></div>
               </div>
             </>}

@@ -499,6 +499,7 @@ html, body, #root {
 .hd-root.hd-light .hd-main-content [class~="border-slate-800"] { border-color: #cbd5e1 !important; }
 .hd-root.hd-light .hd-main-content [class~="border-slate-700"] { border-color: #cbd5e1 !important; }
 .hd-root.hd-light .hd-main-content [class~="border-gray-800"] { border-color: #e2e8f0 !important; }
+<<<<<<< HEAD
 
 
 /* =========================================================
@@ -538,3 +539,5 @@ html[data-mode='light'], body[data-mode='light'] {
     --app-surface: color-mix(in srgb, var(--shade-a) 4%, rgba(255,255,255,.95));
     --app-border: color-mix(in srgb, var(--shade-a) 20%, rgba(15,23,42,.08));
 }
+=======
+>>>>>>> 40bb29e81950e4c83fbee81922883337e8e90108
