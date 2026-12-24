@@ -1,0 +1,540 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    font-family: 'Poppins', sans-serif;
+
+    /* Theme Transitions */
+    --transition-speed: 400ms;
+    --transition-timing: ease-in-out;
+
+    /* Default Blue Theme */
+    --primary-grad-start: #0047AB;
+    --primary-grad-end: #20B2AA;
+    --primary-color: #0047AB;
+    --secondary-color: #20B2AA;
+    --accent-color: #17A2B8;
+    --btn-color: #0056CC;
+    --input-border: #17A2B8;
+    --text-active: #FFFFFF;
+}
+
+[data-theme='theme-green'] {
+    --primary-grad-start: #1B5E20;
+    --primary-grad-end: #00897B;
+    --primary-color: #1B5E20;
+    --secondary-color: #00897B;
+    --accent-color: #26A69A;
+    --btn-color: #00695C;
+    --input-border: #26A69A;
+}
+
+[data-theme='theme-purple'] {
+    --primary-grad-start: #4A148C;
+    --primary-grad-end: #7B1FA2;
+    --primary-color: #4A148C;
+    --secondary-color: #7B1FA2;
+    --accent-color: #9C27B0;
+    --btn-color: #6A1B9A;
+    --input-border: #9C27B0;
+}
+
+[data-theme='theme-orange'] {
+    --primary-grad-start: #c2410c;
+    --primary-grad-end: #f59e0b;
+    --primary-color: #c2410c;
+    --secondary-color: #f59e0b;
+    --accent-color: #fb923c;
+    --btn-color: #ea580c;
+    --input-border: #fb923c;
+}
+
+[data-theme='theme-rose'] {
+    --primary-grad-start: #9f1239;
+    --primary-grad-end: #db2777;
+    --primary-color: #9f1239;
+    --secondary-color: #db2777;
+    --accent-color: #f472b6;
+    --btn-color: #be185d;
+    --input-border: #f472b6;
+}
+
+[data-theme='theme-cyan'] {
+    --primary-grad-start: #155e75;
+    --primary-grad-end: #0891b2;
+    --primary-color: #155e75;
+    --secondary-color: #0891b2;
+    --accent-color: #22d3ee;
+    --btn-color: #0e7490;
+    --input-border: #22d3ee;
+}
+
+/* Global Transitions */
+* {
+    transition: background-color var(--transition-speed) var(--transition-timing),
+    background-image var(--transition-speed) var(--transition-timing),
+    border-color var(--transition-speed) var(--transition-timing),
+    color var(--transition-speed) var(--transition-timing),
+    box-shadow var(--transition-speed) var(--transition-timing);
+}
+
+body {
+    @apply bg-white text-dark;
+    overflow-x: hidden;
+}
+
+.glass {
+    @apply bg-white bg-opacity-10 backdrop-blur-xl border border-white border-opacity-20 rounded-3xl transition-all;
+}
+
+/* Custom Theme Support Utility Classes */
+.bg-theme-grad {
+    background: linear-gradient(135deg, var(--primary-grad-start), var(--primary-grad-end));
+}
+
+.text-theme-accent {
+    color: var(--accent-color);
+}
+
+.border-theme-accent {
+    border-color: var(--input-border);
+}
+
+.bg-theme-btn {
+    background-color: var(--btn-color);
+}
+
+input {
+    @apply w-full px-4 py-3 rounded-lg border border-white/10 focus:outline-none focus:ring-1 focus:ring-white/20 transition-all duration-300 bg-white/5 backdrop-blur-sm text-white;
+}
+
+/* Ensure dropdowns can escape their parent boundaries safely */
+.dropdown-container {
+    position: relative;
+    z-index: 40;
+}
+
+.dropdown-menu {
+    position: absolute;
+    z-index: 100 !important; /* Forces dropdown over the footer and cards */
+    display: block;
+}
+
+/* Fix sticky footer layouts without duplication */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+.site-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1 0 auto; /* Pushes the footer to the bottom organically */
+}
+
+.site-footer {
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   CONTACT DOCK ANIMATED COMPONENT STYLES
+   ========================================== */
+.contact-dock {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 20px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 50px rgba(0,0,0,.45), inset 0 0 20px rgba(255,255,255,.03);
+}
+
+.letter {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    perspective: 800px;
+    cursor: pointer;
+}
+
+.flip {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .65s cubic-bezier(.2,.8,.2,1);
+}
+
+.letter:hover .flip {
+    transform: rotateY(180deg);
+}
+
+.front,
+.back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.front {
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: inset 0 0 15px rgba(255,255,255,.03);
+}
+
+.back {
+    transform: rotateY(180deg);
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    font-size: 20px; /* අයිකන ප්‍රමාණය නිවැරදි කිරීමට */
+}
+
+/* අයිකන් නිවැරදිව පෙන්වීම සඳහා විශේෂිත කර ඇත */
+.back i {
+    display: inline-block;
+    transform: scale(1.1);
+}
+
+/* Social Icon Colors */
+.facebook .back { color: #1877f2; }
+.instagram .back { color: #ff2d92; }
+.linkedin .back { color: #0a66c2; }
+.youtube .back { color: #ff0000; }
+.whatsapp .back { color: #25d366; }
+.email .back { color: #00c8ff; }
+.twitter .back { color: #ffffff; }
+
+/* Tooltip Styles */
+.tooltip {
+    position: absolute;
+    left: 50%;
+    bottom: -42px;
+    transform: translateX(-50%) translateY(-8px);
+    padding: 7px 12px;
+    background: white;
+    color: #111;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s ease;
+    z-index: 20;
+    box-shadow: 0 8px 20px rgba(0,0,0,.35);
+}
+
+.tooltip::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background: white;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.letter:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Glow Animation */
+.letter:hover .back {
+    animation: iconGlow .8s ease forwards;
+}
+
+@keyframes iconGlow {
+    0% { box-shadow: 0 0 0 transparent; }
+    50% { box-shadow: 0 0 20px currentColor, 0 0 40px currentColor; }
+    100% { box-shadow: 0 0 15px currentColor; }
+}
+
+.contact-dock:hover .letter {
+    transition: transform .3s ease;
+}
+
+.letter:hover + .letter {
+    transform: translateY(-6px) scale(1.08);
+}
+
+.letter:has(+ .letter:hover) {
+    transform: translateY(-6px) scale(1.08);
+}
+
+/* Mobile Responsive Adjustments */
+@media(max-width:600px) {
+    .contact-dock {
+        gap: 3px;
+        padding: 10px;
+    }
+    .letter {
+        width: 42px;
+        height: 42px;
+    }
+    .front {
+        font-size: 16px;
+    }
+    .back {
+        font-size: 18px;
+    }
+}
+
+/* NearbyMe.lk shared design system */
+:root {
+    --nm-radius: 1.25rem;
+    --nm-card-shadow: 0 18px 50px rgba(0,0,0,.16);
+    --nm-card-border: rgba(148,163,184,.20);
+    --nm-content-max: 1500px;
+}
+
+.nm-page {
+    width: min(100%, var(--nm-content-max));
+    margin-inline: auto;
+    padding-inline: clamp(.75rem, 2vw, 2rem);
+}
+
+.nm-listing-card {
+    min-width: 0;
+    border-radius: var(--nm-radius) !important;
+    border-color: var(--nm-card-border) !important;
+    box-shadow: var(--nm-card-shadow);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease !important;
+}
+.nm-listing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px rgba(0,0,0,.22);
+}
+.nm-listing-card img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+.nm-listing-card h1, .nm-listing-card h2, .nm-listing-card h3 {
+    line-height: 1.2;
+    letter-spacing: -.01em;
+}
+.nm-listing-card p {
+    line-height: 1.55;
+}
+.nm-listing-card button, .nm-listing-card a {
+    font-size: clamp(.72rem, .75vw, .85rem);
+}
+
+.nm-section-title {
+    font-size: clamp(1.25rem, 2vw, 2rem);
+    line-height: 1.15;
+    font-weight: 800;
+}
+.nm-section-subtitle {
+    font-size: clamp(.78rem, 1vw, .95rem);
+    line-height: 1.55;
+}
+
+@media (max-width: 768px) {
+    .nm-listing-card { border-radius: 1rem !important; }
+    .nm-listing-card:hover { transform: none; }
+    .nm-section-title { font-size: 1.25rem; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    .nm-listing-card { box-shadow: 0 10px 28px rgba(0,0,0,.13); }
+}
+
+/* =========================================================
+   Global user notification + light/dark design tokens
+   ========================================================= */
+:root {
+    --app-bg: #f8fafc;
+    --app-surface: rgba(255,255,255,.94);
+    --app-text: #0f172a;
+    --app-muted: #64748b;
+    --app-border: rgba(15,23,42,.12);
+}
+
+html[data-mode='dark'], body[data-mode='dark'] {
+    --app-bg: #0b0e14;
+    --app-surface: rgba(17,19,26,.96);
+    --app-text: #f8fafc;
+    --app-muted: #94a3b8;
+    --app-border: rgba(148,163,184,.16);
+}
+
+html[data-mode='light'], body[data-mode='light'] {
+    --app-bg: #f8fafc;
+    --app-surface: rgba(255,255,255,.96);
+    --app-text: #0f172a;
+    --app-muted: #64748b;
+    --app-border: rgba(15,23,42,.12);
+}
+
+html, body, #root {
+    min-height: 100%;
+}
+
+.nm-global-toast {
+    position: fixed;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100000;
+    width: min(92vw, 560px);
+    pointer-events: none;
+    animation: nmToastIn .28s ease-out;
+}
+
+.nm-global-toast-inner {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+    padding: 11px 16px;
+    border-radius: 18px;
+    border: 1px solid var(--app-border);
+    background: var(--app-surface);
+    color: var(--app-text);
+    box-shadow: 0 18px 45px rgba(0,0,0,.24), 0 4px 14px rgba(0,0,0,.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    font-size: clamp(.78rem, 1.2vw, .9rem);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.nm-global-toast-inner.is-success { border-color: rgba(16,185,129,.35); }
+.nm-global-toast-inner.is-error { border-color: rgba(244,63,94,.38); }
+.nm-global-toast-inner.is-info { border-color: rgba(59,130,246,.38); }
+
+.nm-global-toast-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 30px;
+}
+.nm-global-toast-inner.is-success .nm-global-toast-icon { color: #10b981; background: rgba(16,185,129,.12); }
+.nm-global-toast-inner.is-error .nm-global-toast-icon { color: #f43f5e; background: rgba(244,63,94,.12); }
+.nm-global-toast-inner.is-info .nm-global-toast-icon { color: #3b82f6; background: rgba(59,130,246,.12); }
+
+.nm-global-toast-text { flex: 1; min-width: 0; }
+.nm-global-toast-close {
+    border: 0;
+    background: transparent;
+    color: var(--app-muted);
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: 0 0 28px;
+}
+.nm-global-toast-close:hover { background: rgba(148,163,184,.12); color: var(--app-text); }
+
+@keyframes nmToastIn {
+    from { opacity: 0; transform: translate(-50%, -14px) scale(.98); }
+    to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@media (max-width: 640px) {
+    .nm-global-toast {
+        top: 12px;
+        width: calc(100vw - 24px);
+    }
+    .nm-global-toast-inner {
+        border-radius: 15px;
+        padding: 10px 12px;
+        min-height: 50px;
+    }
+}
+
+/* User-facing light-mode normalization. It is deliberately scoped to the MainLayout
+   content so the existing Admin Dashboard visual system is not altered. */
+.hd-root.hd-light .hd-main-content [class~="text-white"] { color: #0f172a !important; }
+.hd-root.hd-light .hd-main-content [class~="text-slate-100"] { color: #0f172a !important; }
+.hd-root.hd-light .hd-main-content [class~="text-slate-200"] { color: #1e293b !important; }
+.hd-root.hd-light .hd-main-content [class~="text-slate-300"] { color: #334155 !important; }
+.hd-root.hd-light .hd-main-content [class~="text-slate-400"] { color: #64748b !important; }
+.hd-root.hd-light .hd-main-content [class~="text-gray-300"] { color: #475569 !important; }
+.hd-root.hd-light .hd-main-content [class~="text-gray-400"] { color: #64748b !important; }
+.hd-root.hd-light .hd-main-content [class~="text-gray-500"] { color: #64748b !important; }
+
+.hd-root.hd-light .hd-main-content [class~="bg-slate-950"] { background-color: #ffffff !important; }
+.hd-root.hd-light .hd-main-content [class~="bg-slate-900"] { background-color: #f1f5f9 !important; }
+.hd-root.hd-light .hd-main-content [class~="bg-slate-800"] { background-color: #e2e8f0 !important; }
+.hd-root.hd-light .hd-main-content [class~="bg-[#0f172a]"] { background-color: #f8fafc !important; }
+.hd-root.hd-light .hd-main-content [class~="bg-[#1c1815]"] { background-color: #fffaf5 !important; }
+.hd-root.hd-light .hd-main-content [class~="bg-[#0d1b12]"] { background-color: #f3fbf6 !important; }
+.hd-root.hd-light .hd-main-content [class~="bg-[#09090b]"] { background-color: #f8fafc !important; }
+.hd-root.hd-light .hd-main-content [class~="bg-[#111813]"] { background-color: #f8faf9 !important; }
+.hd-root.hd-light .hd-main-content [class~="bg-[#121216]"] { background-color: #f8fafc !important; }
+.hd-root.hd-light .hd-main-content [class~="bg-[#18181b]"] { background-color: #f1f5f9 !important; }
+.hd-root.hd-light .hd-main-content [class~="bg-[#1b2e23]"] { background-color: #ecfdf5 !important; }
+.hd-root.hd-light .hd-main-content [class~="bg-[#1e293b]"] { background-color: #e2e8f0 !important; }
+.hd-root.hd-light .hd-main-content [class~="bg-[#2c2622]"] { background-color: #f1f5f9 !important; }
+
+.hd-root.hd-light .hd-main-content [class~="border-slate-800"] { border-color: #cbd5e1 !important; }
+.hd-root.hd-light .hd-main-content [class~="border-slate-700"] { border-color: #cbd5e1 !important; }
+.hd-root.hd-light .hd-main-content [class~="border-gray-800"] { border-color: #e2e8f0 !important; }
+
+
+/* =========================================================
+   Theme shade: the chosen colour theme softly tints the whole
+   app (background glow, cards and borders) and fades smoothly
+   when the theme is switched.
+   ========================================================= */
+@property --shade-a { syntax: '<color>'; inherits: true; initial-value: #0047AB; }
+@property --shade-b { syntax: '<color>'; inherits: true; initial-value: #20B2AA; }
+
+:root {
+    --shade-a: var(--primary-grad-start);
+    --shade-b: var(--primary-grad-end);
+    transition: --shade-a .8s ease, --shade-b .8s ease;
+}
+
+.theme-shell {
+    background-color: var(--app-bg);
+    background-image:
+        radial-gradient(70rem 38rem at 0% -8%, color-mix(in srgb, var(--shade-a) 38%, transparent), transparent 62%),
+        radial-gradient(60rem 36rem at 100% 0%, color-mix(in srgb, var(--shade-b) 28%, transparent), transparent 60%),
+        radial-gradient(54rem 32rem at 50% 118%, color-mix(in srgb, var(--shade-a) 24%, transparent), transparent 60%);
+    background-attachment: fixed;
+}
+html[data-mode='light'] .theme-shell {
+    background-image:
+        radial-gradient(70rem 38rem at 0% -8%, color-mix(in srgb, var(--shade-a) 20%, transparent), transparent 62%),
+        radial-gradient(60rem 36rem at 100% 0%, color-mix(in srgb, var(--shade-b) 16%, transparent), transparent 60%),
+        radial-gradient(54rem 32rem at 50% 118%, color-mix(in srgb, var(--shade-a) 12%, transparent), transparent 60%);
+}
+
+html[data-mode='dark'], body[data-mode='dark'] {
+    --app-surface: color-mix(in srgb, var(--shade-a) 9%, rgba(15,18,26,.94));
+    --app-border: color-mix(in srgb, var(--shade-b) 24%, rgba(148,163,184,.12));
+}
+html[data-mode='light'], body[data-mode='light'] {
+    --app-surface: color-mix(in srgb, var(--shade-a) 4%, rgba(255,255,255,.95));
+    --app-border: color-mix(in srgb, var(--shade-a) 20%, rgba(15,23,42,.08));
+}
